@@ -9,6 +9,7 @@ Created and developed by Ismail Olajide.
 | Carbon dioxide record | [NOAA Global Monitoring Laboratory](https://gml.noaa.gov/ccgg/trends/) | Credit requested |
 | Temperature record | [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/) | Credit requested |
 | Blue Marble and night lights | NASA | Credit requested |
+| Cloud and height maps on the turning globe | NASA imagery, as packaged with [three-globe](https://github.com/vasturiano/three-globe) (MIT); cloud belts strengthened for teaching | Credit requested |
 | Landsat scenes | USGS/NASA | Public domain |
 | Sentinel-2 scenes | Contains modified Copernicus Sentinel data | Credit required |
 | Realistic views | Rendered for this project with [Blender](https://www.blender.org/) Cycles; computer-made, not photographs | Same terms as the project |

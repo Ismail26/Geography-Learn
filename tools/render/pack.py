@@ -1,13 +1,18 @@
 import sys,io,base64,json,os,numpy as np
 from PIL import Image,ImageFilter
 V=['0','0.1667','0.3333','0.5','0.6667','0.8333','1'];D='/home/claude/gx/';os.makedirs(D+'photos',exist_ok=True)
-DEF=dict(volcano=6,valley=4,meander=3,delta=4,glacier=4,coast=3,dunes=5,dam=5,sealevel=1,deforest=5,biomes=6,watercycle=0,citygrow=4,subduct=6,rift=4,transform=5,quake=3,fold=6,karst=6,hurricane=5,clouds=4,front=3,rainshadow=0,layers=4)
+DEF=dict(volcano=6,valley=4,meander=3,delta=4,glacier=4,coast=3,dunes=5,dam=5,sealevel=1,deforest=5,biomes=6,watercycle=0,citygrow=4,subduct=6,rift=4,transform=5,quake=3,fold=6,karst=6,hurricane=5,clouds=4,front=3,rainshadow=0,layers=4,seasons=9,greenhouse=2,cells=0,pressure=0)
 def uri(i,**k):b=io.BytesIO();i.save(b,'WEBP',method=6,**k);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 for n in sys.argv[1:]:
     F=[];M=[]
-    W=dict(watercycle=['0'],rainshadow=['0'],layers=['0','1','z12','z22','z35','z50','z70','z90','z120'],deforest=['0','0.5','0.6667','0.8333','1']).get(n,V);DEF['deforest']=3
+    W=dict(watercycle=['0'],rainshadow=['0'],seasons=['0','0.0833','0.1667','0.25','0.3333','0.4167','0.5','0.5833','0.6667','0.75','0.8333','0.9167'],greenhouse=['0','0.25','0.5','0.75','1'],cells=['x'],pressure=['0','1'],layers=['0','1','z12','z22','z35','z50','z70','z90','z120'],deforest=['0','0.5','0.6667','0.8333','1']).get(n,V);DEF['deforest']=3
+    if n in('cells','pressure'):
+        for v in W:
+            q=dict(cells='earth',pressure=f'pressure_{v}')[n];F.append(uri(Image.open(f'fin/{q}.png').convert('RGB'),quality=84));M.append(uri(Image.open(f'fin/{q}_m.png').convert('RGB'),quality=80))
+        s='PH.'+n+'='+json.dumps(dict(f=F,m=M))+';';open(D+f'photos/{n}.js','w').write(s);print(n,len(s)//1024,'KB');continue
     for j,v in enumerate(W):
-        i=Image.open(f'fin/{n}_{v}.png').convert('RGB');mp=f'fin/{n}_{v}_m.png';m=Image.open(mp).convert('RGB') if os.path.exists(mp) else Image.new('RGB',i.size);a=np.asarray(i).astype('f4')/255;q=np.asarray(m).copy();q[...,2]=0
+        pre=dict(seasons='season').get(n,n)
+        i=Image.open(f'fin/{pre}_{v}.png').convert('RGB');mp=f'fin/{pre}_{v}_m.png';m=Image.open(mp).convert('RGB') if os.path.exists(mp) else Image.new('RGB',i.size);a=np.asarray(i).astype('f4')/255;q=np.asarray(m).copy();q[...,2]=0
         if n=='volcano':
             r,g,b=a[...,0],a[...,1],a[...,2];l=np.clip((r-g-.10)/.12,0,1)*np.clip((r-.45)/.2,0,1)*(q[...,1]<128);k=np.clip((r-.5)/.5,0,1);t=np.stack([np.clip(r*1.05,0,1),.10+.72*np.clip((g-.25)/.6,0,1)**1.35,.02+.22*np.clip((b-.45)/.5,0,1)**2],-1);e=np.asarray(Image.fromarray((l*255).astype('u1')).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.2))).astype('f4')/255*(r>g+.03);a=a*(1-e[...,None])+t*e[...,None];glow=np.asarray(Image.fromarray((l*255).astype('u1')).filter(ImageFilter.GaussianBlur(9))).astype('f4')/255;a=np.clip(a+glow[...,None]*np.array([.34,.10,.0])*.8,0,1);q[...,2]=(l*255).astype('u1')
         if n in('subduct','rift'):
@@ -16,4 +21,6 @@ for n in sys.argv[1:]:
         q[...,1]=np.asarray(Image.fromarray(q[...,1]).filter(ImageFilter.MinFilter(5 if n in('clouds','front') else 17)))
         i=Image.fromarray((a*255).astype('u1')).filter(ImageFilter.UnsharpMask(1.2,60,2));F.append(uri(i,quality=83));M.append(uri(Image.fromarray(q).resize((400,250),Image.BILINEAR),quality=60))
         if j==DEF[n]:i.resize((480,300),Image.LANCZOS).save(D+f'art/thumbs/{n}.webp',quality=82,method=6)
-    s='PH.'+n+'='+json.dumps(dict(f=F,m=M))+';';open(D+f'photos/{n}.js','w').write(s);print(n,len(s)//1024,'KB')
+    X_=dict(f=F,m=M)
+    if n=='seasons':X_['e']=[uri(Image.open(f'fin/{q}.png').convert('RGB').resize((512,256),Image.LANCZOS),quality=78) for q in('earth','earth_m')]
+    s='PH.'+n+'='+json.dumps(X_)+';';open(D+f'photos/{n}.js','w').write(s);print(n,len(s)//1024,'KB')

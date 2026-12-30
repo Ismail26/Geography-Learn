@@ -14,4 +14,4 @@ L2=lon+180;LA=lat+90+0*lon;n=fbm(L2*.16,LA*.22,7,.58);n2=fbm(L2*.62+9,LA*.75,6,.
 it=np.exp(-((lat-5-6*(m-.5)*2)/5.5)**2);cl=sm(.585,.80,n*.66+n2*.40+it*.07)*sm(.15,.6,it)
 sub=np.maximum(np.exp(-((lat-23)/9)**2),np.exp(-((lat+22)/9)**2));st=np.maximum(np.exp(-((lat-56)/11)**2),np.exp(-((lat+57)/11)**2))
 o=np.clip(np.clip(a,0,1)**.9*(1-.62*sub+.35*st),0,1);o=np.maximum(o,cl*.95);print(o.mean())
-Image.fromarray((np.stack([o,w,np.clip(gf(o,3),0,1)],-1)*255).astype('u1')).save('fin/earth_m.png')
+Image.fromarray((np.stack([o,w,np.clip(np.clip(a,0,1)**.9*(1-.62*sub+.35*st)*(1-.55*np.exp(-((lat-4)/9)**2)),0,1)],-1)*255).astype('u1')).save('fin/earth_m.png')

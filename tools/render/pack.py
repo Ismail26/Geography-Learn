@@ -1,7 +1,7 @@
 import sys,io,base64,json,os,numpy as np
 from PIL import Image,ImageFilter
 V=['0','0.1667','0.3333','0.5','0.6667','0.8333','1'];D='/home/claude/gx/';os.makedirs(D+'photos',exist_ok=True)
-DEF=dict(volcano=6,valley=4,meander=3,delta=4,glacier=4,coast=3,dunes=5,dam=5,sealevel=1,deforest=5,biomes=6,watercycle=0,citygrow=4,subduct=6,rift=4,transform=5,quake=3,fold=6,karst=6,hurricane=5,clouds=4,front=3,rainshadow=0,layers=4,seasons=9,greenhouse=2,cells=0,pressure=0)
+DEF=dict(volcano=6,valley=4,meander=3,delta=4,glacier=4,coast=3,dunes=5,dam=5,sealevel=1,deforest=5,biomes=6,watercycle=0,citygrow=4,subduct=6,rift=4,transform=5,quake=3,fold=6,karst=6,hurricane=5,clouds=4,front=3,rainshadow=0,layers=4,seasons=9,greenhouse=2,cells=0,pressure=0,sunangle=2,enso=0)
 def uri(i,**k):b=io.BytesIO();i.save(b,'WEBP',method=6,**k);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 for n in sys.argv[1:]:
     F=[];M=[]
@@ -11,7 +11,7 @@ for n in sys.argv[1:]:
             q=dict(cells='earth',pressure=f'pressure_{v}')[n];F.append(uri(Image.open(f'fin/{q}.png').convert('RGB'),quality=84));M.append(uri(Image.open(f'fin/{q}_m.png').convert('RGB'),quality=80))
         s='PH.'+n+'='+json.dumps(dict(f=F,m=M))+';';open(D+f'photos/{n}.js','w').write(s);print(n,len(s)//1024,'KB');continue
     for j,v in enumerate(W):
-        pre=dict(seasons='season').get(n,n)
+        pre=dict(seasons='season',sunangle='sunang').get(n,n)
         i=Image.open(f'fin/{pre}_{v}.png').convert('RGB');mp=f'fin/{pre}_{v}_m.png';m=Image.open(mp).convert('RGB') if os.path.exists(mp) else Image.new('RGB',i.size);a=np.asarray(i).astype('f4')/255;q=np.asarray(m).copy();q[...,2]=0
         if n=='volcano':
             r,g,b=a[...,0],a[...,1],a[...,2];l=np.clip((r-g-.10)/.12,0,1)*np.clip((r-.45)/.2,0,1)*(q[...,1]<128);k=np.clip((r-.5)/.5,0,1);t=np.stack([np.clip(r*1.05,0,1),.10+.72*np.clip((g-.25)/.6,0,1)**1.35,.02+.22*np.clip((b-.45)/.5,0,1)**2],-1);e=np.asarray(Image.fromarray((l*255).astype('u1')).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.2))).astype('f4')/255*(r>g+.03);a=a*(1-e[...,None])+t*e[...,None];glow=np.asarray(Image.fromarray((l*255).astype('u1')).filter(ImageFilter.GaussianBlur(9))).astype('f4')/255;a=np.clip(a+glow[...,None]*np.array([.34,.10,.0])*.8,0,1);q[...,2]=(l*255).astype('u1')

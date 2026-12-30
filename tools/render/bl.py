@@ -21,12 +21,13 @@ mix=lambda a,b,t:a+(b-a)*t
 def lin(c):c=np.array(c)/255.;return np.where(c<.04045,c/12.92,((c+.055)/1.055)**2.4)
 def erode(h,cell,n=40,k=.35,tal=.7):
     """thermal-style smoothing of over-steep slopes, keeps ridges crisp"""
+    p=n+2;h=np.pad(h,p,mode='edge')
     for _ in range(n):
         d=np.zeros_like(h)
         for ax,s in((0,1),(0,-1),(1,1),(1,-1)):
             q=h-np.roll(h,s,ax);m=np.clip(q-tal*cell,0,None)*k*.25;d-=m;d+=np.roll(m,-s,ax)
         h=h+d
-    return h
+    return h[p:-p,p:-p]
 # ---------- scene ----------
 def nt(o):o.use_nodes=True;return o.node_tree
 class Scene:
@@ -154,6 +155,7 @@ class Scene:
             except StopIteration:raise RuntimeError(str(list(ch)))
             ix=g('Index')
         a=np.asarray(Image.open(fn+'_c.png').convert('RGB')).astype('f4')/255;H,W=mi.shape;sky=mi>=.9999
-        m=np.where(sky,0,mi**1.3*hazemax)[...,None];a=a*(1-m)+np.array(hz)/255*m
+        from scipy.ndimage import median_filter;mi=np.where(sky,mi,np.minimum(mi,median_filter(np.where(sky,0,mi),7)*1.02+.004))
+        land=mi[~sky];cap=np.percentile(land,99) if land.size else 1;m=np.where(sky,0,np.minimum(mi,cap)**1.3*hazemax)[...,None];a=a*(1-m)+np.array(hz)/255*m
         # soft band where land meets sky
         q=Image.fromarray((np.clip(a,0,1)*255).astype('u1'));q=ImageEnhance.Color(q).enhance(sat);q=ImageEnhance.Contrast(q).enhance(1.05);q.save(fn+'.png');Image.fromarray(np.stack([(ix>.5)*255,sky*255,np.zeros_like(ix)],-1).astype('u1')).save(fn+'_m.png');os.remove(fn+'.exr');os.remove(fn+'_c.png');print(os.path.basename(fn),round(time.time()-t,1),'s',flush=True)

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Remote sensing made visible</title>
+<meta name="claude:search" content="An interactive beginner's guide to remote sensing. Learners pick a topic from a textbook's contents and watch it as an animated visual, spin a globe under an orbiting satellite, mix the colours of real Landsat scenes, tap pixels, blur an image, switch sensors in cloud and darkness, train a land cover map, plan a mission and take a quiz. Red and deep sea-blue bands with satellite pictures; a visual textbook, e-learning site or science exhibit about satellite imagery.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#fff,#170d10);--text:light-dark(#1d1013,#f8eff1);--red:light-dark(#c4102b,#8f0c20);--sea:light-dark(#0a5166,#083745);--pale:light-dark(#e2f1f4,#10262d);--cy:#5fe0ee;--hot:light-dark(#c4102b,#ff6b7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--text);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;--b:var(--page);--i:var(--text);--mark:var(--hot)}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px);font-weight:800}h2{font-size:clamp(30px,4vw,44px);font-weight:800}h3{font-size:21px;line-height:1.2}
+p{margin:0;max-width:68ch}a{color:inherit}img,canvas,svg{display:block;max-width:100%}
+section,footer,.hero{background:var(--b);color:var(--i);padding-block:clamp(44px,6vw,84px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto;display:grid;gap:26px}.head{display:grid;gap:12px;max-width:760px}
+.red{--b:var(--red);--i:#fff;--mark:#fff}.sea{--b:var(--sea);--i:#fff;--mark:var(--cy)}.pale{--b:var(--pale)}.dusk{--b:light-dark(#241217,#0d0608);--i:#fff;--mark:var(--cy)}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}.stackg{display:grid;gap:16px;align-content:start}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input[type=search]{font:500 16px/1.2 "Red Hat Text",system-ui,sans-serif;color:var(--i);background:transparent;border:1.5px solid color-mix(in srgb,var(--i) 45%,transparent);border-radius:6px;min-height:44px;padding:8px 14px}
+button{cursor:pointer}button:hover{border-color:var(--i)}button[aria-pressed=true],button.go{background:var(--i);color:var(--b);border-color:var(--i)}
+select option{color:#1d1013;background:#fff}select,input[type=search]{width:100%}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--mark);cursor:pointer}
+label{display:grid;gap:4px;font-weight:500}label.ck{display:flex;gap:10px;align-items:center;min-height:44px}input[type=checkbox]{width:22px;height:22px;accent-color:var(--mark);flex:none}
+.big{font:800 clamp(34px,5vw,52px)/1 "Red Hat Display",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.cap{font-size:14px;opacity:.85}.deep{display:none;border-top:1.5px solid color-mix(in srgb,var(--i) 35%,transparent);padding-top:12px;font-size:16px}.tech .deep{display:block}
+.pic{width:100%;height:auto;border-radius:4px;background:#0003}.px{image-rendering:pixelated}
+svg text{font:500 13px "Red Hat Text",system-ui,sans-serif;fill:currentColor}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{padding-block:clamp(26px,4vw,52px);overflow:hidden}.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:32px}
+.globe{position:relative;aspect-ratio:1;width:100%;max-width:600px;margin:auto;touch-action:pan-y;cursor:grab}.globe canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .lead{font-size:19px}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.globe{max-width:430px}}
+</style>
+<div class="hero red" id="top"><div class="in">
+<div class="stackg"><h1>Remote sensing made visible</h1>
+<p class="lead">Remote sensing means learning about a place without touching it, usually by measuring light from above. Your eyes do it. So does a satellite, except it also sees kinds of light you can’t.</p>
+<div class="row" role="group" aria-label="Globe layer" id="gLayer"><button aria-pressed="true" data-v="0">Daylight</button><button aria-pressed="false" data-v="1">Night lights</button><button aria-pressed="false" data-v="2">Elevation</button></div>
+<div class="row" role="group" aria-label="Orbit" id="gOrbit"><button aria-pressed="true" data-v="0">Polar orbit</button><button aria-pressed="false" data-v="1">Geostationary orbit</button><button id="gPlay">Pause</button></div>
+<p id="gText" aria-live="polite">The satellite circles pole to pole, about 705 km up, while Earth turns beneath it. Each daylight pass paints one strip, and the strips add up to the whole planet.</p>
+<div class="row" style="gap:8px 22px"><a href="#book" style="font-weight:700">Pick a textbook topic</a><a href="#energy" style="font-weight:700">Start with how it works</a></div></div>
+<div class="globe" id="globe" role="img" aria-label="Turning globe with a satellite tracing strips across it. Drag to spin."><canvas id="gGL"></canvas><canvas id="g2D"></canvas></div>
+</div></div>
+
+<style>
+.bar{position:sticky;top:0;z-index:9;background:var(--page);border-bottom:2px solid var(--text);padding:6px max(5vw,16px)}
+.bar .in{display:flex;align-items:center;gap:18px}.scroll{overflow-x:auto;scrollbar-width:thin}.bar nav{display:flex;gap:4px;flex:1}
+.bar nav a{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;text-decoration:none;font-size:15px;font-weight:500;border-radius:6px}
+.bar nav a.on{background:var(--text);color:var(--page)}.bar nav a.done::after{content:"";width:6px;height:11px;border:solid var(--hot);border-width:0 2.5px 2.5px 0;transform:rotate(42deg) translate(-1px,-2px)}.bar nav a.on.done::after{border-color:currentColor}
+.bar .ck{flex:none;font-size:15px}.bar output{flex:none;font-size:15px;font-weight:700}
+@media(max-width:820px){.bar .in{flex-wrap:wrap;gap:0 14px}.bar nav{flex:1 0 100%;width:100%}.bar output{margin-left:auto}html{scroll-padding-top:120px}}
+</style>
+<div class="bar"><div class="in"><nav class="scroll" id="nav" aria-label="Stations"></nav><label class="ck"><input type="checkbox" id="tech">Technical notes</label><output id="prog">0 of 11 tried</output></div></div>
+
+<style>
+.kx{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}#kL{max-height:860px;overflow-y:auto;display:grid;gap:2px;scrollbar-width:thin;padding:3px}#kL h4{margin:12px 0 4px;font:700 16px/1.3 "Red Hat Display",system-ui,sans-serif}#kL h4:first-child{margin-top:0}#kL button{border-color:transparent;text-align:start;padding:8px 12px;line-height:1.3}
+#kC{width:100%;aspect-ratio:8/5;border-radius:6px;background:#0b2833}#kS{font-weight:700;font-size:18px;min-height:3.1em}.ends{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-top:-10px}.say{display:grid;grid-template-columns:1fr 1fr;gap:24px}.say h4{margin:0 0 4px;font:700 18px/1.2 "Red Hat Display",system-ui,sans-serif}#kMl{display:none}
+@media(max-width:820px){.kx{grid-template-columns:minmax(0,1fr);gap:18px}#kL{display:none}#kMl{display:grid}}@media(max-width:560px){.say{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>
+<section id="book" class="pale"><div class="in"><div class="head"><h2>Pick a topic from a textbook and see it move</h2><p>Choose from ten textbooks and courses, then a topic from the contents. Each one opens as a picture you can play or drag, with a plain explanation beside it.</p></div>
+<div class="kx"><div class="stackg"><label for="kB">Textbook<select id="kB"></select></label><label for="kQ" id="kFind" hidden>Type a term or paste a sentence from your book<input type="search" id="kQ" placeholder="backscatter, NDVI, parallax"></label><p id="kE" hidden>No visual matches that yet. Here is everything available.</p><label for="kM" id="kMl">Topic<select id="kM"></select></label><div id="kL" role="group" aria-label="Topics"></div></div>
+<div class="stackg"><div><p class="cap" id="kW"></p><h3 id="kT" style="font-size:clamp(24px,3vw,32px)"></h3></div><canvas id="kC" role="img"></canvas><input type="range" id="kR" min="0" max="1000" value="0"><div class="ends"><span id="kLo"></span><span id="kHi" style="text-align:end"></span></div><p id="kS" aria-live="polite"></p>
+<div class="row"><button id="kPlay" class="go">Play</button><button id="kPrev">Previous topic</button><button id="kNext">Next topic</button></div>
+<div class="say"><div><h4>In plain words</h4><p id="kP"></p></div><div><h4>Think of it like this</h4><p id="kA"></p></div></div><p class="deep" id="kF"></p>
+<div class="row" style="gap:8px 22px;font-weight:500"><a id="kGo" href="#energy">Try the matching station</a><a id="kU" href="#">Read it in the book</a></div></div></div></div></section>
+
+<style>
+.lay{position:relative;border-radius:6px;overflow:hidden}.lay canvas{width:100%;aspect-ratio:5/3;background:#7fb2cc}#sky2C{aspect-ratio:32/21!important}.lay svg{position:absolute;inset:0;width:100%;height:100%}
+#scene{width:100%;height:auto;border-radius:6px}#scene .st{cursor:pointer}#scene .st circle{fill:#fff;stroke:#1d1013;stroke-width:3}#scene .st text{font:800 20px "Red Hat Display",sans-serif;fill:#1d1013;text-anchor:middle}
+#scene .st.on circle{fill:#c4102b;stroke:#fff}#scene .st.on text{fill:#fff}
+#scene .ray{fill:none;stroke-width:7;stroke-dasharray:16 12;opacity:.15;animation:run 1s linear infinite}#scene .ray.on{opacity:1}@media(max-width:600px){#scene .st circle{r:40px}#scene .st text{font-size:40px;transform:translateY(7px)}}@keyframes run{to{stroke-dashoffset:-28}}
+</style>
+<section id="energy"><div class="in"><div class="head"><h2>Follow one beam of sunlight</h2><p>Every satellite picture is the end of a seven-step journey. Tap a number, or press Next.</p></div>
+<div class="two"><div class="lay"><canvas id="sceneC"></canvas><svg id="scene" viewBox="0 0 900 540" role="group" aria-label="Sunlight travels through the air, bounces off the ground and reaches a satellite, which sends data to a dish">
+<path class="ray" data-r="1 2" d="M150 138L300 425" stroke="#ffe27a"/><path class="ray" data-r="3 4" d="M312 425L540 152" stroke="#ff8a9a"/><path class="ray" data-r="2" d="M205 235L90 262M212 250L250 180" stroke="#fff"/><path class="ray" data-r="5" d="M600 140L812 350" stroke="#5fe0ee"/>
+<g id="stops"></g></svg></div>
+<div class="stackg"><p class="big" id="eN" style="color:var(--mark)">1</p><h3 id="eT"></h3><p id="eP" aria-live="polite" style="min-height:6.2em"></p><div class="row"><button id="ePrev">Back</button><button id="eNext" class="go">Next</button></div>
+<p class="deep">Sensors record radiance: energy per unit area, per solid angle, per wavelength interval. Because radiance depends on how bright the sunlight is, analysts convert it to reflectance, the share of incoming light a surface returns, before comparing dates or places.</p></div></div></div></section>
+
+<section id="light" class="sea"><div class="in"><div class="head"><h2>Your eyes catch only a sliver of light</h2><p>Light comes in many wavelengths. Slide along them to see what each kind reveals, and whether air lets it through.</p></div>
+<svg id="spec" width="100%" height="230" role="img" aria-label="Spectrum from ultraviolet to microwave with air transparency"></svg>
+<label for="wl">Wavelength<input type="range" id="wl" min="0" max="1000" value="180"></label>
+<div class="row" id="wlJump" role="group" aria-label="Jump to"></div>
+<div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,min(300px,40%))"><div class="stackg"><p class="big" id="wN"></p><h3 id="wT"></h3><p id="wP" style="min-height:4.6em"></p><p class="cap" id="wA"></p></div>
+<div class="stackg" style="gap:6px"><canvas id="wC" class="pic" width="349" height="352"></canvas><p class="cap" id="wCap"></p></div></div>
+<p class="deep">The white curve is a simplified sketch of atmospheric transmission. The clear stretches are called atmospheric windows, and satellite bands are placed inside them. The deep gaps come mostly from water vapour, carbon dioxide and ozone. Coloured blocks mark the six Landsat 7 bands used on this page.</p></div></section>
+
+<style>.pf{display:grid;gap:8px}.pf button{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) minmax(0,6em);gap:12px;align-items:center;text-align:start;width:100%}.pf i{display:block;height:16px;background:currentColor;border-radius:2px}.pf b{white-space:nowrap;text-align:end;font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0}.facts dt{font-size:14px;opacity:.85}.facts dd{margin:0;font:700 19px/1.2 "Red Hat Display",system-ui,sans-serif}
+@media(max-width:520px){.pf button{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 5.6em;gap:8px;padding-inline:10px;font-size:15px}.facts{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="height"><div class="in"><div class="head"><h2>Higher up sees wider, closer in sees finer</h2><p>The same camera idea works at any height. Pick a platform to see what you gain and what you give up.</p></div>
+<div class="two"><div><div class="pf" id="pf" role="group" aria-label="Platforms"></div><p class="cap" style="margin-top:10px">Bars use a log scale: each equal step is ten times higher.</p></div><div class="stackg"><h3 id="pT"></h3><p id="pP" style="min-height:4.6em"></p><dl class="facts" id="pF"></dl>
+<p class="deep">Most mapping satellites use a sun-synchronous polar orbit, crossing each latitude at the same local solar time so shadows stay comparable. A geostationary satellite sits over the equator and takes one day per orbit, so it appears to hang still.</p></div></div></div></section>
+
+<section id="colour" class="pale"><div class="in"><div class="head"><h2>Turn invisible light into colour</h2><p>A screen has three colours: red, green and blue. Choose which satellite band feeds each one. This is a real Landsat 7 scene of Olinda, on Brazil’s coast.</p></div>
+<div class="two"><div class="stackg"><canvas id="lab" class="pic" width="349" height="352" style="cursor:crosshair" tabindex="0" role="img" aria-label="Landsat scene. Tap to read a pixel, or use arrow keys to move the marker."></canvas>
+<label for="wipe">Wipe between natural colour and your mix<input type="range" id="wipe" min="0" max="100" value="38"></label><p class="cap">Left of the line: natural colour. Right: your mix. Tap anywhere to read that pixel.</p></div>
+<div class="stackg"><label for="preset">Recipe<select id="preset"></select></label>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px"><label for="bR">Red<select id="bR"></select></label><label for="bG">Green<select id="bG"></select></label><label for="bB">Blue<select id="bB"></select></label></div>
+<label class="ck" for="boost"><input type="checkbox" id="boost" checked>Stretch the contrast</label>
+<p id="mixP" style="min-height:4.6em" aria-live="polite"></p><h3>The pixel’s fingerprint</h3><svg id="sig" width="100%" height="230" role="img" aria-label="Brightness of the chosen pixel in six bands beside water, trees and city"></svg><p id="sigP"></p>
+<p class="deep">These are raw digital numbers from 0 to 255, not reflectance, so the blue band looks bright everywhere because of haze. The guess is the nearest of four sample spectra. Textbooks caution that a “spectral signature” is never fixed: season, moisture, sun angle and health all shift it.</p></div></div></div></section>
+
+<section id="detail"><div class="in"><div class="head"><h2>Four kinds of sharpness</h2><p>“High resolution” can mean four different things. Try each one on real images.</p></div>
+<div class="row" id="rTabs" role="group" aria-label="Kind of resolution"></div>
+<div class="two"><div class="stackg"><canvas id="rC" class="pic px" width="660" height="522"></canvas><svg id="rS" width="100%" height="340" hidden role="img" aria-label="A leaf’s light curve sampled by bands"></svg><p class="cap" id="rCap"></p></div>
+<div class="stackg"><h3 id="rT"></h3><p id="rP"></p><label for="rR"><span id="rL"></span><input type="range" id="rR" min="0" max="5" value="0"></label><p class="big" id="rN" aria-live="polite"></p><p id="rX" style="min-height:4.6em"></p>
+<p class="deep">You rarely get all four at once. Narrow bands and small pixels each collect less energy, which makes the signal noisier, and a narrow view of the ground means longer waits between visits.</p></div></div></div></section>
+
+<style>#sky2{width:100%;height:auto;border-radius:6px}</style>
+<section id="sensors" class="dusk"><div class="in"><div class="head"><h2>Some sensors listen, others shout</h2><p>Passive sensors wait for natural light or heat. Active sensors send their own pulse and time the echo. Now change the weather and see who can still work.</p></div>
+<div class="row"><span class="row" role="group" aria-label="Sensor" id="sK"></span></div><div class="row"><button id="sNight" aria-pressed="false">Night</button><button id="sCloud" aria-pressed="false">Cloudy</button></div>
+<div class="two"><div class="lay"><canvas id="sky2C"></canvas><svg id="sky2" viewBox="0 0 640 420" role="img" aria-label="Side view of a satellite over land"></svg></div><div class="stackg"><canvas id="sC" class="pic px" width="96" height="64"></canvas><p class="cap">What the sensor records. This pair of pictures is a rendered illustration, not satellite data.</p><h3 id="sT"></h3><p id="sP" aria-live="polite" style="min-height:6em"></p>
+<p class="deep">Radar brightness depends on roughness, shape and moisture. Calm water bounces the pulse away and looks black, while walls and streets bounce it straight back. Comparing the phase of two radar passes (InSAR) can measure ground movement down to millimetres.</p></div></div></div></section>
+
+<style>.map{position:relative}.map button{position:absolute;transform:translate(-50%,-50%);background:#fff;color:#1d1013;border:3px solid #1d1013;border-radius:50%;width:44px;height:44px;min-height:0;padding:0;font-weight:700}.map button[aria-pressed=true]{background:#c4102b;color:#fff;border-color:#fff}.map.zoom img{transform:scale(2.6)}.map .crop{overflow:hidden;border-radius:4px}.map img{width:100%;transition:transform .5s}.map.zoom button{display:none}</style>
+<section id="read"><div class="in"><div class="head"><h2>Read an image like a detective</h2><p>Before computers, people read aerial photos using a few visual clues. They still work. This is the Itaipu dam between Paraguay and Brazil, seen by Landsat 8 on 18 May 2020.</p></div>
+<div class="two"><div class="map" id="map"><div class="crop"><img id="iImg" alt="Satellite view of a branching reservoir, a dam, two cities and a patchwork of fields" width="1316" height="1044" style="height:auto"></div></div>
+<div class="stackg"><h3 id="iT"></h3><p id="iQ" style="font-weight:700"></p><button id="iShow" class="go" style="justify-self:start">Show the answer</button><div class="row"><button id="iZoom" aria-pressed="false">Zoom in</button><button id="iNext">Next clue</button></div><p id="iA" aria-live="polite" style="min-height:5em"></p>
+<p class="deep">The classic list is tone, shape, size, pattern, texture, shadow and association. Shadow has no pin here: at 30 m per pixel most shadows are smaller than one pixel. In metre-scale images, shadows help reveal height and outline.</p></div></div></div></section>
+
+<style>.scale{height:26px;border-radius:3px;background:linear-gradient(90deg,#2b6f9e,#d9c7a0 38%,#e9e08a 52%,#5fae4a 72%,#0c5a26);position:relative}.scale i{position:absolute;top:-7px;width:5px;height:40px;margin-left:-2px;background:#fff;outline:2px solid #1d1013}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}</style>
+<section id="plants" class="red"><div class="in"><div class="head"><h2>Measure how green a place is</h2><p>Healthy leaves soak up red light and throw back near-infrared. Comparing the two gives a plant score called NDVI.</p></div>
+<div class="two"><div class="stackg"><h3>Build the score yourself</h3><div class="row" id="nPre" role="group" aria-label="Surface examples"></div><label for="nNir"><span>Near-infrared returned: <b id="nNv"></b></span><input type="range" id="nNir" min="1" max="95" value="50"></label><label for="nRed"><span>Red returned: <b id="nRv"></b></span><input type="range" id="nRed" min="1" max="95" value="5"></label></div>
+<div class="stackg"><p class="big" id="nV"></p><div class="scale" aria-hidden="true"><i id="nI"></i></div><p id="nP" aria-live="polite" style="min-height:3.2em"></p><p>NDVI = (near-infrared − red) ÷ (near-infrared + red)</p></div></div>
+<div class="two" style="margin-top:18px"><div class="stackg"><h3>Watch a forest breathe through 2017</h3><div class="pair"><canvas id="fA" class="pic" width="100" height="101"></canvas><canvas id="fB" class="pic" width="100" height="101"></canvas></div><p class="cap">Left: natural colour. Right: plant score. Sentinel-2, a 1 km square of wooded hills in Slovenia.</p></div>
+<div class="stackg"><label for="fR"><span>Date: <b id="fD"></b></span><input type="range" id="fR" min="0" max="35" value="13"></label><button id="fPlay" style="justify-self:start">Play the year</button><svg id="fS" width="100%" height="210" role="img" aria-label="Plant score through 2017"></svg><p id="fP" aria-live="polite" style="min-height:3.2em"></p></div></div>
+<p class="deep">The line joins the median NDVI of images whose cloud mask covers under 10% of the square; open circles are cloudier images. Snow also pulls NDVI toward zero, so a winter low is not only bare trees. In very dense canopy NDVI saturates, and other indices such as EVI are often used.</p></div></section>
+
+<style>.area{display:grid;gap:8px}.area div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center}.area i{display:block;height:20px;border-radius:2px;min-width:2px}.area i.sw{display:inline-block;height:14px}.area b{text-align:end;font-variant-numeric:tabular-nums}.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-2px;outline:1px solid #0004}</style>
+<section id="maps"><div class="in"><div class="head"><h2>Teach a computer to make a map</h2><p>Show it a few examples of each land type. It then labels every pixel by the closest match. Pick a type, tap the picture to add examples, and watch the map redraw.</p></div>
+<div class="two"><div class="stackg"><canvas id="cC" class="pic" width="349" height="352" style="cursor:crosshair" role="img" aria-label="Scene of Olinda with your map on top"></canvas><label for="cO">Photo to map<input type="range" id="cO" min="0" max="100" value="70"></label></div>
+<div class="stackg"><div class="row" id="cK" role="group" aria-label="Land type to teach"></div><div class="row"><button id="cU">Undo last tap</button><button id="cX">Clear all</button><button id="cE">Load good examples</button></div><p id="cP" aria-live="polite"></p><div class="area" id="cA"></div><p id="cT"><b>Try this:</b> clear all, then teach just one “Built-up” spot and one “Water” spot. Where does the forest end up?</p>
+<p class="deep">This is supervised, per-pixel classification with a minimum-distance rule across six bands. Real projects use many more training areas and stronger methods such as maximum likelihood or random forest, then test the map against separate ground-truth points. No such check has been done here, so read the areas as a demonstration.</p></div></div></div></section>
+
+<section id="plan" class="sea"><div class="in"><div class="head"><h2>Plan your own mission</h2><p>Start with a question about the real world. The right satellite follows from it.</p></div>
+<div class="two"><div class="stackg"><label for="mQ">What do you want to find out?<select id="mQ"></select></label><h3 id="mT"></h3><p id="mP" aria-live="polite" style="min-height:6em"></p><dl class="facts" id="mF"></dl></div>
+<div class="stackg"><svg id="mS" width="100%" height="380" role="img" aria-label="Satellites by pixel size and time between visits"></svg><p class="cap">Lower means finer detail. Further left means more frequent looks. Typical figures, both axes on log scales.</p></div></div>
+<p class="deep">Revisit times assume the full constellation and vary with latitude. WorldView-3 images only what it is asked to. SMAP’s 36 km figure is for its radiometer, and GRACE-FO is an effective resolution of roughly 300 km.</p></div></section>
+
+<style>#qO{display:grid;gap:8px}#qO button{text-align:start}#qO .yes{background:#1f7a3a;color:#fff;border-color:#1f7a3a}#qO .no{background:var(--red);color:#fff;border-color:var(--red)}
+#gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px 28px;margin:0}#gl dt{font:700 18px "Red Hat Display",system-ui,sans-serif}#gl dd{margin:2px 0 0;font-size:16px}
+footer ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}</style>
+<section id="quiz"><div class="in"><div class="head"><h2>Check what stuck</h2><p id="qC"></p></div><div class="two"><div class="stackg"><h3 id="qQ" style="font-size:24px"></h3><div id="qO"></div></div><div class="stackg"><p id="qF" aria-live="polite" style="min-height:5em"></p><button id="qN" class="go" style="justify-self:start" hidden>Next question</button></div></div></div></section>
+
+<section id="words" class="pale"><div class="in"><div class="head"><h2>Plain-language glossary</h2><label for="gQ">Find a word<input type="search" id="gQ" placeholder="Try “radar” or “pixel”"></label></div><dl id="gl"></dl><p id="gE" hidden>No match. Try a shorter word.</p></div></section>
+
+<footer class="red"><div class="in"><h2>Where this comes from</h2><div class="two"><div class="stackg"><h3>Textbooks behind the lessons</h3><ul>
+<li><a href="https://ecampusontario.pressbooks.pub/remotesensing/">Remote Sensing</a>, Anders Knudby, 2021. Free online under CC BY 4.0. Main guide for how sensors work, colour, NDVI and classification; explanations here are rewritten and simplified.</li>
+<li><a href="https://natural-resources.canada.ca/science-data/science-research/geomatics/remote-sensing/tutorial-fundamentals-remote-sensing">Fundamentals of Remote Sensing</a>, Natural Resources Canada. Free tutorial for late high school and early university. Guide for the visual clues.</li>
+<li><a href="https://courses.ems.psu.edu/natureofgeoinfo/web/book/export/html/1879">The Nature of Geographic Information, chapter 8</a>, Penn State. Free online. Guide for spectra, resolution, radar and lidar.</li>
+<li>Topic lists and background also follow Lillesand, Kiefer and Chipman, Remote Sensing and Image Interpretation, 7th edition; Jensen, Remote Sensing of the Environment, 2014; Thenkabail (editor), Remote Sensing Handbook, Volume I, 2016; Thenkabail, Lyon and Huete (editors), Hyperspectral Indices and Image Classifications for Agriculture and Vegetation; and Canty, Image Analysis, Classification and Change Detection in Remote Sensing, 4th edition. Two slide decks add topics: van der Meer (ITC, 2013) and Patenaude (University of Edinburgh).</li><li>All explanations and pictures here were made for this page. No text or figures are copied from the books.</li></ul></div>
+<div class="stackg"><h3>Real images used</h3><ul><li>Olinda, Brazil: Landsat 7 ETM+, six bands, USGS/NASA, from the sample data of the R package stars.</li><li>Itaipu: Landsat 8, 18 May 2020, USGS/NASA, from the sample data of geowombat. Contrast adjusted.</li><li>Slovenia: 36 Sentinel-2 images from 2017, contains modified Copernicus Sentinel data, from the sample data of eo-learn.</li><li>Globe: NASA Blue Marble, night lights and elevation, from the three-globe package.</li><li>Landscapes, trees, buildings, satellites and the flooded village are computer renderings, not photographs. Trees were made with <a href="https://github.com/dgreenheck/ez-tree">EZ-Tree</a>, whose leaf, bark and ground materials come from photographs, and rendered in three.js.</li><li>Band wavelengths: <a href="https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites">USGS</a>.</li></ul><p class="cap">Curves marked as sketches are simplified for teaching and shouldn’t be used as data.</p></div></div></div></footer>
+<script src="js/data.js"></script><script src="js/nature.js"></script><script src="js/app.js"></script><script src="js/topics.js"></script><script src="js/book.js"></script></body></html>

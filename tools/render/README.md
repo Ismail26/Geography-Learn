@@ -14,3 +14,5 @@ Places and the last Water topics: `land7.py` renders real mountain and river reg
 
 Maps and the satellite-hydrology topics: `land8.py` renders the reservoir, drying field, clear-to-muddy river, farmland from the air and the hills that flatten into a contour map (`python land8.py WIDTH HEIGHT SAMPLES OUTDIR lake:0.5 soil:0.4 rivcol:1 air:0 contour:0.5`). `flat8.py` makes the night lights, the Robinson base maps and the British Isles from above.
 - `land9.py`: savanna food chain (modelled animals), forest regrowth, islands, soil pit, carbon coast, wildfire, change from above.
+
+People topics: `land10.py` renders the hot city from afternoon to dawn (plus its thermal pass), three city models, central places, farm rings, the spread map and the four ocean crossings.

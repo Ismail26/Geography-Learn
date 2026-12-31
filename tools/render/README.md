@@ -26,3 +26,5 @@ Moving animals: `an_bake.py` and `an_lynx.py` read the models from local clones 
 Radar and air photos: `land13.py` renders the forest cutaway, the InSAR volcano with its heights, the single tree for the lidar pulse and the city from straight above.
 
 Light and plants: `land14.py` renders the seven-step landscape, the leaf, soil and water strips, the lake from calm to rough, the hot iron ball, the drying maize with its NDVI pass and the single leaf.
+
+Image quality: `land15.py` renders the virus, bacterium, hair and apple used as rulers for light waves, the beach under three skies, the field spectrometer and the forested hills with and without slope shading.

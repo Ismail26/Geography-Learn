@@ -32,3 +32,5 @@ Image quality: `land15.py` renders the virus, bacterium, hair and apple used as 
 Map making: `land16.py` renders one landscape from straight above and saves its true land cover; `packscape.py` adds simulated red and near-infrared bands and cuts the seven close-ups. The classifiers themselves run in `js/photo.js`.
 
 Spectra: `land17.py` renders the prism bench and the ground inside one satellite pixel; `pack17.py` packs them and measures the plant share from the pictures.
+
+Last six: `land18.py` renders the globe peeled into gores, the valley under six Sun heights and the mountain with three minerals; `pack18.py` packs them. The day of heat, the growing settlement and the image alignment reuse earlier scenes.

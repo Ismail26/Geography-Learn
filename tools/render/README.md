@@ -9,3 +9,5 @@ The weather scenes are separate: `sky.py` builds volumetric clouds, the cold fro
 `land5.py` renders the seven latitudes for the Sun-angle topic and the cutaway Pacific for El Nino (`python land5.py WIDTH HEIGHT SAMPLES OUTDIR sunang:0.5 enso:1`). The Coriolis and rain-belt topics draw on the same turning globe as the wind cells, so they have no picture files of their own.
 
 Water topics: `dem.py` carves a landscape with the stream-power erosion law and works out its drainage (D8), `land6.py` renders it with the groundwater cutaway and the tidal harbour (`python land6.py WIDTH HEIGHT SAMPLES OUTDIR basin:0 aquifer:0.5 tide:1`), and `basinpack.py` tints each outlet's basin and exports real drainage areas and raindrop paths.
+
+Places and the last Water topics: `land7.py` renders real mountain and river regions from NASA elevation and imagery, a lagoon city, a flooding village, a town growing beside a storm river and the water-budget tanks (`python land7.py WIDTH HEIGHT SAMPLES OUTDIR relief:0.4 lagos:0 flood:0.5 hydro:21 budget:1`). `flat7.py` makes the satellite Mercator map, the movable Greenland and the night-lights cities.

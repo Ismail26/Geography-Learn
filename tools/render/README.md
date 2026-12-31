@@ -30,3 +30,5 @@ Light and plants: `land14.py` renders the seven-step landscape, the leaf, soil a
 Image quality: `land15.py` renders the virus, bacterium, hair and apple used as rulers for light waves, the beach under three skies, the field spectrometer and the forested hills with and without slope shading.
 
 Map making: `land16.py` renders one landscape from straight above and saves its true land cover; `packscape.py` adds simulated red and near-infrared bands and cuts the seven close-ups. The classifiers themselves run in `js/photo.js`.
+
+Spectra: `land17.py` renders the prism bench and the ground inside one satellite pixel; `pack17.py` packs them and measures the plant share from the pictures.

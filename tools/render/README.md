@@ -16,3 +16,5 @@ Maps and the satellite-hydrology topics: `land8.py` renders the reservoir, dryin
 - `land9.py`: savanna food chain (modelled animals), forest regrowth, islands, soil pit, carbon coast, wildfire, change from above.
 
 People topics: `land10.py` renders the hot city from afternoon to dawn (plus its thermal pass), three city models, central places, farm rings, the spread map and the four ocean crossings.
+
+GIS topics: `land11.py` renders one town straight down and at an angle, and exports its heights, land cover, roads and buildings. The GIS tools in `js/photo.js` run live on that data.

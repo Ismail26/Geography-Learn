@@ -7,3 +7,5 @@ The weather scenes are separate: `sky.py` builds volumetric clouds, the cold fro
 `land4.py` renders the twelve months of the seasons valley and the greenhouse-effect town (`python land4.py WIDTH HEIGHT SAMPLES OUTDIR season:0.5 greenhouse:1`). `sat.py` builds the satellite-style map of a high and a low, and `earth.py` the Earth and cloud textures for the turning globe; both need the example images from the `three-globe` npm package.
 
 `land5.py` renders the seven latitudes for the Sun-angle topic and the cutaway Pacific for El Nino (`python land5.py WIDTH HEIGHT SAMPLES OUTDIR sunang:0.5 enso:1`). The Coriolis and rain-belt topics draw on the same turning globe as the wind cells, so they have no picture files of their own.
+
+Water topics: `dem.py` carves a landscape with the stream-power erosion law and works out its drainage (D8), `land6.py` renders it with the groundwater cutaway and the tidal harbour (`python land6.py WIDTH HEIGHT SAMPLES OUTDIR basin:0 aquifer:0.5 tide:1`), and `basinpack.py` tints each outlet's basin and exports real drainage areas and raindrop paths.

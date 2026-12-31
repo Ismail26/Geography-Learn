@@ -49,6 +49,8 @@ Run `python3 -m http.server` in this folder and open `http://localhost:8000`.
 
 Use `g3: 1` for a 3D landscape and `gl: 1` for the globe. The existing entries show how.
 
-## Credits
+## Licence
 
-See [CREDITS.md](CREDITS.md). Choose a licence for your own code and text before inviting others to reuse it.
+- **Code:** [MIT](LICENSE).
+- **Text and pictures:** [CC BY 4.0](LICENSE-CONTENT.md). Reuse them freely, with credit to Ismail Olajide.
+- **Other people's data, images and models** keep their own terms, listed in [CREDITS.md](CREDITS.md).

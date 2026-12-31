@@ -15,8 +15,36 @@ Created and developed by Ismail Olajide.
 | Realistic views | Rendered for this project with [Blender](https://www.blender.org/) Cycles; computer-made, not photographs | Same terms as the project |
 | 3D engine, `vendor/three.min.js` | [three.js](https://threejs.org/) | MIT |
 | Tree models used for the renders | [EZ-Tree](https://github.com/dgreenheck/ez-tree) | MIT |
+| Gazelles and jackals in the food chain scene | Repainted and reshaped from the roe deer and wolf in [fur-loop](https://github.com/offbyone1/fur-loop), whose skeletons and motion come from [Quaternius](https://quaternius.com) | CC0 1.0 |
+| Leopard in the food chain scene | Reshaped and repainted from the lynx in [animaJS](https://github.com/maxliebscher/animaJS) | MIT, © 2026 maxliebscher. Notice below |
 | Fonts | Red Hat Display and Red Hat Text, from Google Fonts | OFL 1.1 |
 
 Explanations are original wording. Textbooks listed in the lab guided the choice of remote sensing topics; none of their text or figures are included.
 
 Borders follow Natural Earth's de facto view and are not a judgement on any claim. Population and GDP are mostly 2019 estimates.
+
+## animaJS licence
+
+```
+MIT License
+
+Copyright (c) 2026 maxliebscher
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```

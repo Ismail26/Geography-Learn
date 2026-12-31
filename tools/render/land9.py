@@ -67,15 +67,7 @@ def savanna(v,**k):
     r=np.random.default_rng(3);T=[tuft(f'g{i}',c,11,1.,.022,.5,i) for i,c in enumerate((((206,172,92),(180,150,74)),((188,164,84),(150,148,66)),((222,188,112),(196,160,86))))];N=26000;yy=-9+(r.random(N)**1.7)*70;xx=r.uniform(-1,1,N)*(9+(yy+13)*.62);z=np.array([G(a,b) for a,b in zip(np.clip(xx,-69,69),yy)]);d=fbm(xx*.16+4,yy*.16,5)<.66;s.scatter(T,np.stack([xx,yy,z],1)[d],(r.uniform(.20,.42,N)*(1+.012*np.clip(yy,0,60)))[d],seed=3)
     A=[(-15,34,5.2),(17,46,6.2),(30,62,6.),(-34,60,6.4),(-6,78,6.4),(9,96,6.),(48,84,7),(-52,92,7),(-24,104,6)];s.scatter([s.kinds()[1],s.kinds()[0]],[(a,b,G(a,b)) for a,b,_ in A],np.array([c for *_,c in A]),seed=5,xy=1.45)
     for i,(a,b,q) in enumerate(((3.3,-1.4,1.05),(5.0,-.2,1.5),(2.9,-.5,.55),(6.2,-2.0,.7))):boulder(s,a,b,G(a,b)+.18*q,q,(168,142,116),i+2)
-    if n>=1:
-        g=[gazelle('ga',False),gazelle('gb',True),gazelle('gc',True,.02)];Q=[(-.9,1.6,0,.5),(.9,3.0,1,2.9),(-2.9,4.2,1,.2),(2.6,5.6,2,3.5),(-5.2,6.2,0,2.6),(-.6,7.6,1,.4)]
-        for _ in range(60):
-            a,b=r.uniform(-15,14),r.uniform(9,40)
-            if all(math.hypot(a-q[0],b-q[1])>1.7 for q in Q) and len(Q)<32:Q.append((a,b,r.choice([0,1,1,2]),r.uniform(0,6.28)))
-        for a,b,i,z in Q:put(s,g[i],a,b,G(a,b),.98,z)
-    if n>=2:
-        j=jackal('ja');[put(s,j,a,b,G(a,b)+.02,1.25,z) for a,b,z in((-3.1,-2.9,.30),(-1.9,-1.5,2.75),(-4.4,-.2,-.4))]
-    if n>=3:put(s,leopard('le'),3.35,-1.45,G(3.3,-1.4)+.80,1.12,3.5)
+    s.G=G
     s.cam(*CS);s.RK=dict(mist=(25,220),hazemax=.5,ex=.32,hz=(222,212,192));return s
 # ---------- succession ----------
 def succ(v,**k):
@@ -172,7 +164,7 @@ def chg(v,**k):
     if o:
         r=np.random.default_rng(1);[ (lambda a,b:cyl(s,a,b,float(h[int((b+46)/92*1299),int((a+70)/140*1899)]),float(h[int((b+46)/92*1299),int((a+70)/140*1899)])+.5,.35,(206,172,124)))(27+r.uniform(-10,10),13+r.uniform(-7,7)) for _ in range(60)]
     s.cam((0,0,200),(0,.01,0),40);c=s.sc.camera.data;c.type='ORTHO';c.ortho_scale=104;s.sc.camera.rotation_euler=(0,0,0);s.RK=dict(mist=(900,1000),hazemax=0,ex=.5);return s
-if ARG:
+if ARG and ARG[0]!="look":
     W_,H_2,SP,OUT=int(ARG[0]),int(ARG[1]),int(ARG[2]),ARG[3]
     for a in ARG[4:]:
         n_,v_=a.split(':');fn=f'{OUT}/{n_}_{v_}'

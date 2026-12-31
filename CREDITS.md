@@ -12,6 +12,13 @@ The code is under the [MIT licence](LICENSE). The text and pictures are under [C
 | Temperature record | [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/) | Credit requested |
 | Blue Marble and night lights | NASA | Credit requested |
 | Cloud and height maps on the turning globe | NASA imagery, as packaged with [three-globe](https://github.com/vasturiano/three-globe) (MIT); cloud belts strengthened for teaching | Credit requested |
+| Heights in the rivers and mountains scene | ITU-R Recommendation P.1511-2 topography grid (5 arc-minutes), as packaged with [ITU-Rpy](https://github.com/inigodelportillo/ITU-Rpy) (MIT) 0.4.0. Only pictures made from it are included, not the grid | Credit given |
+| Live map library, `vendor/leaflet.js` and `vendor/leaflet.css` | [Leaflet](https://leafletjs.com) 1.9.4 | BSD 2-Clause. Notice below |
+| Live map: streets and places | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors | ODbL; tiles loaded from openstreetmap.org |
+| Live map: topographic | © OpenStreetMap contributors, SRTM, [OpenTopoMap](https://opentopomap.org) | CC BY-SA |
+| Live map: satellite, sharp | [Sentinel-2 cloudless](https://s2maps.eu) by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016 | CC BY 4.0 |
+| Live map: daily satellite, shaded relief, night lights | [NASA EOSDIS GIBS](https://earthdata.nasa.gov/gibs); ASTER GDEM is a product of NASA and METI | Credit requested |
+| Live map: US topographic | USGS The National Map | Public domain |
 | Landsat scenes | USGS/NASA | Public domain |
 | Sentinel-2 scenes | Contains modified Copernicus Sentinel data | Credit required |
 | Realistic views | Rendered for this project with [Blender](https://www.blender.org/) Cycles; computer-made, not photographs | CC BY 4.0, apart from the third-party models and images listed here |
@@ -24,6 +31,37 @@ The code is under the [MIT licence](LICENSE). The text and pictures are under [C
 Explanations are original wording. Textbooks listed in the lab guided the choice of remote sensing topics; none of their text or figures are included.
 
 Borders follow Natural Earth's de facto view and are not a judgement on any claim. Population and GDP are mostly 2019 estimates.
+
+## Leaflet licence
+
+```
+BSD 2-Clause License
+
+Copyright (c) 2010-2023, Volodymyr Agafonkin
+Copyright (c) 2010-2011, CloudMade
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
 
 ## animaJS licence
 

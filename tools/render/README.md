@@ -34,3 +34,5 @@ Map making: `land16.py` renders one landscape from straight above and saves its 
 Spectra: `land17.py` renders the prism bench and the ground inside one satellite pixel; `pack17.py` packs them and measures the plant share from the pictures.
 
 Last six: `land18.py` renders the globe peeled into gores, the valley under six Sun heights and the mountain with three minerals; `pack18.py` packs them. The day of heat, the growing settlement and the image alignment reuse earlier scenes.
+
+Rivers and mountains, second version: `land19.py` rebuilds the six regions from heights in metres (ITU-R P.1511-2, 5 arc-minutes, extracted from the itur 0.4.0 package) with one vertical factor, `VE=3`. It also writes the true-scale section shown on the picture. Rivers and lakes are Natural Earth 1:10m.

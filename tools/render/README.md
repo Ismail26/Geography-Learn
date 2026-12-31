@@ -22,3 +22,5 @@ GIS topics: `land11.py` renders one town straight down and at an angle, and expo
 How satellites see: `land12.py` renders the two spacecraft, the GIS town from midday to midnight, its radar view, four radar targets, a 45-degree mountain and the lidar wood with its point cloud.
 
 Moving animals: `an_bake.py` and `an_lynx.py` read the models from local clones of fur-loop (CC0) and animaJS (MIT), `beasts.py` repaints and poses them, `savrun.py` renders the 72-frame loop and `packmove.py` cuts it into tiles.
+
+Radar and air photos: `land13.py` renders the forest cutaway, the InSAR volcano with its heights, the single tree for the lidar pulse and the city from straight above.

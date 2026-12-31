@@ -28,3 +28,5 @@ Radar and air photos: `land13.py` renders the forest cutaway, the InSAR volcano 
 Light and plants: `land14.py` renders the seven-step landscape, the leaf, soil and water strips, the lake from calm to rough, the hot iron ball, the drying maize with its NDVI pass and the single leaf.
 
 Image quality: `land15.py` renders the virus, bacterium, hair and apple used as rulers for light waves, the beach under three skies, the field spectrometer and the forested hills with and without slope shading.
+
+Map making: `land16.py` renders one landscape from straight above and saves its true land cover; `packscape.py` adds simulated red and near-infrared bands and cuts the seven close-ups. The classifiers themselves run in `js/photo.js`.

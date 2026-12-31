@@ -18,3 +18,5 @@ Maps and the satellite-hydrology topics: `land8.py` renders the reservoir, dryin
 People topics: `land10.py` renders the hot city from afternoon to dawn (plus its thermal pass), three city models, central places, farm rings, the spread map and the four ocean crossings.
 
 GIS topics: `land11.py` renders one town straight down and at an angle, and exports its heights, land cover, roads and buildings. The GIS tools in `js/photo.js` run live on that data.
+
+How satellites see: `land12.py` renders the two spacecraft, the GIS town from midday to midnight, its radar view, four radar targets, a 45-degree mountain and the lidar wood with its point cloud.

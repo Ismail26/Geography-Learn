@@ -54,7 +54,7 @@ def thermal(s,fn):
         if n.startswith('land'):em(m,0,True)
         elif n.startswith('w'):em(m,.14)
         elif n[0]=='h' or n[0]=='t':em(m,.62 if b and b.inputs['Roughness'].default_value<.09 else 1. if b and abs(b.inputs['Roughness'].default_value-.8)>.01 else .82)
-        else:em(m,.05)
+        else:em(m,getattr(s,'tree',.05))
     w=s.sc.world.node_tree;[w.nodes.remove(q) for q in list(w.nodes) if q.type!='OUTPUT_WORLD']
     for o in bpy.data.objects:
         if o.type=='LIGHT':o.data.energy=0

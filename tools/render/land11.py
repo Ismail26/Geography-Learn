@@ -3,6 +3,7 @@ import sys,base64
 A11=sys.argv[1:];sys.argv=['x']
 from land10 import *
 ARG=A11
+SKY={};GS=(2300,2500)
 CT=((0,-47,33),(0,-2.5,0),50)
 riv=lambda x:-3+2.2*np.sin(x*.16+.5)+.8*np.sin(x*.37)
 RESV=(14.,-11.5,9.,5.2)
@@ -36,7 +37,7 @@ def net():
         seen|=c;best=c if len(c)>len(best) else best
     ks=[k for k in ks if k in best];ix={k:i for i,k in enumerate(ks)};return [V[k] for k in ks],[(ix[a],ix[b],m) for a,b,m in E if a in best and b in best]
 def town(v,**k):
-    s=Scene(el=45,az=-132,clouds=.3,sunk=1.8,**k);X,Y=s.grid(-75,75,-36,130,2300,2500);H0=height(X,Y);V,E=net();q=(fbm(X*.06,Y*.06,6)-.5)*2;rd=np.full(X.shape,9.);mn=np.full(X.shape,9.);inn=(np.abs(X)<34)&(np.abs(Y)<22);xi,yi=X[inn],Y[inn];rr,mm=np.full(xi.shape,9.),np.full(xi.shape,9.)
+    s=Scene(**{**dict(el=45,az=-132,clouds=.3,sunk=1.8),**SKY},**k);X,Y=s.grid(-75,75,-36,130,*GS);H0=height(X,Y);V,E=net();q=(fbm(X*.06,Y*.06,6)-.5)*2;rd=np.full(X.shape,9.);mn=np.full(X.shape,9.);inn=(np.abs(X)<34)&(np.abs(Y)<22);xi,yi=X[inn],Y[inn];rr,mm=np.full(xi.shape,9.),np.full(xi.shape,9.)
     for a,b,m in E:
         p,g=np.array(V[a]),np.array(V[b]);d=g-p;t=np.clip(((xi-p[0])*d[0]+(yi-p[1])*d[1])/(d@d),0,1);e=np.hypot(xi-p[0]-t*d[0],yi-p[1]-t*d[1]);rr=np.minimum(rr,e);mm=np.minimum(mm,e) if m>1 else mm
     rd[inn]=rr;mn[inn]=mm;dv=np.abs(Y-riv(np.clip(X,-40,40)));h=H0+(fbm(X*.8,Y*.8,5)-.5)*.16;bridge=(rd<.42)&(dv<2.);h=np.where(bridge,.55,h);sl,_,_=s.slope(H0);u=(np.floor(X/4.6+np.floor(Y/3.4)*.41)*7+np.floor(Y/3.4)*3)%6;F=np.stack([lin(c) for c in((116,146,62),(202,182,104),(98,130,56),(160,134,88),(148,162,84),(182,170,102))])[u.astype(int)%6]*(.75+.5*fbm(X*.7,Y*.7,5)[...,None])*(1+.08*np.sin(np.where(u%2<1,X,Y)*5+u))[...,None]
@@ -51,6 +52,7 @@ def town(v,**k):
                     if any((x-o[0])**2+(y-o[1])**2<.27 for o in occ[-160:]) :continue
                     occ.append((x,y));e=math.hypot(x-C0[0],y-C0[1]);(T if e<4.4 and r.random()<.7 else A).append((x,y,float(G(x,y)),an))
     A=np.array(A);T=np.array(T);s.scatter(SC.houses(),A[:,:3],np.full(len(A),.36),rot=A[:,3],seed=2);s.scatter(SC.towers(),T[:,:3],r.uniform(.34,.52,len(T)),rot=T[:,3],seed=3);al=np.concatenate([A,T]);dd=cKDTree(al[:,:2]).query(np.stack([X.ravel(),Y.ravel()],1))[0].reshape(X.shape);edge=(np.minimum(np.abs((X/4.6+np.floor(Y/3.4)*.41)%1-.5),.5)>.47)|(np.abs((Y/3.4)%1-.5)>.47);s.forest(h,(wood*.93+(~wood)*(edge*.45*(H0<2)+.03))*(rd>.5)*(dd>.55)*(dv>1.8)*(sl<1.4),330000,.95,kinds=(0,1,0,2,3),seed=4)
+    _,gx_,_=s.slope(H0);s.tmp=np.clip(np.where(rd<.2,.07,np.where(tw,.30,np.where(wood,.34,.17)))*(1+1.5*np.clip(gx_,-.6,.9))+(q*.02),.02,1)
     if v<.5:
         s.cam((0,0,200),(0,.01,0),40);c=s.sc.camera.data;c.type='ORTHO';c.ortho_scale=64;s.sc.camera.rotation_euler=(0,0,0);s.RK=dict(mist=(900,1000),hazemax=0,ex=.42)
         gx=(np.arange(160)+.5)/160*64-32;gy=20-(np.arange(100)+.5)/100*40;XX,YY=np.meshgrid(gx,gy);hh=np.maximum(height(XX,YY),0.);sc=65535/12;wq=lookup(wood,s.g)(XX,YY);tq=lookup(tw,s.g)(XX,YY);dq=np.abs(YY-riv(XX));cl_=np.where(dq<1.45,2,np.where(wq,1,np.where(tq,3,0))).astype('u1');px=lambda p:[round((p[0]+32)*10,1),round((20-p[1])*10,1)];b6=lambda a:base64.b64encode(a.tobytes()).decode()

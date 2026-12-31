@@ -24,3 +24,5 @@ How satellites see: `land12.py` renders the two spacecraft, the GIS town from mi
 Moving animals: `an_bake.py` and `an_lynx.py` read the models from local clones of fur-loop (CC0) and animaJS (MIT), `beasts.py` repaints and poses them, `savrun.py` renders the 72-frame loop and `packmove.py` cuts it into tiles.
 
 Radar and air photos: `land13.py` renders the forest cutaway, the InSAR volcano with its heights, the single tree for the lidar pulse and the city from straight above.
+
+Light and plants: `land14.py` renders the seven-step landscape, the leaf, soil and water strips, the lake from calm to rough, the hot iron ball, the drying maize with its NDVI pass and the single leaf.

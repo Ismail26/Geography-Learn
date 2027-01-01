@@ -70,7 +70,7 @@ def lagos(v,**k):
     for q in range(5):
         w=cl==q
         if w.any():
-            H=(1.6,2.7,4.2,6.,8.6)[q];s.scatter([SC.bld(f'tw{q}{z}',1.7-.15*z,1.5,H*(.88+.2*z),((226,220,208),(190,204,212),(206,176,150))[(q+z)%3],fl=.34) for z in range(3)],T[w],np.ones(w.sum()),rot=np.zeros(w.sum()),seed=5+q)
+            H=(1.6,2.7,4.2,6.,8.6)[q];s.scatter([SC.bld(f'tw{q}{z}',1.7-.15*z,1.5,H*(.88+.2*z),((226,220,208),(190,204,212),(206,176,150))[int(q+z*3)%3],fl=.34) for z in(0,1,2,.4,1.4)],T[w],np.ones(w.sum()),rot=np.zeros(w.sum()),seed=5+q)
     # long bridge over the lagoon
     BP=[(-34,34),(-20,37),(-6,38),(6,40),(17,45)]
     from scipy.interpolate import splprep,splev

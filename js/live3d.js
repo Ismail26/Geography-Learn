@@ -7,7 +7,7 @@ const P={
 nyc:['Cities','New York, United States',-74.0115,40.7062,15.2,68,28,'Hard bedrock near the surface at the tip of Manhattan, and some of the dearest land on Earth. When land costs this much, people build up.'],
 chicago:['Cities','Chicago, United States',-87.6262,41.8818,15,66,-25,'The steel-framed skyscraper grew up here in the 1880s. Heights fall away quickly once you leave the centre.'],
 dubai:['Cities','Dubai, United Arab Emirates',55.2744,25.1955,15,68,-30,'The Burj Khalifa stands 828 metres tall, in a city that was a small port within living memory.'],
-lagos:['Cities','Lagos, Nigeria',3.4075,6.4478,14.8,64,20,'A city of islands and lagoons. Follow the bridges: nearly everyone who works on the islands crosses one.'],
+lagos:['Cities','Lagos, Nigeria',3.3950,6.4500,14.3,58,-25,'A city of islands and lagoons. Follow the bridges: nearly everyone who works on the islands crosses one.'],
 paris:['Cities','Paris, France',2.2945,48.8570,15.4,64,-35,'Most of Paris is about the same height because building rules kept it that way. The Eiffel Tower stands out for a reason.'],
 tokyo:['Cities','Tokyo, Japan',139.7000,35.6905,15.1,66,35,'Shinjuku’s towers stand in a city that shakes often, so they are built to sway.'],
 tuscaloosa:['Cities','Tuscaloosa, United States',-87.5458,33.2108,15.2,60,15,'The University of Alabama campus, beside the Black Warrior River.'],
@@ -51,7 +51,7 @@ const wall=(i,night)=>{const S=64,[bg,kind]=WL[i],k=Object.assign(document.creat
  for(let a=0;a<n;a++)for(let j=0;j<4;j++){const on=night&&r()<.34,e=kind===2?.06:.24;x.fillStyle=on?(r()<.7?'#ffcf7a':'#ffe9bd'):night?'#151d26':kind===2?sh(1.08+.2*r()):['#3c4f5c','#4b606d','#2f4250'][r()*3|0];x.fillRect(a*c+c*e,j*16+(kind===2?2:4),c*(1-2*e),kind===2?13:9);if(!night&&kind<2){x.fillStyle='#ffffff55';x.fillRect(a*c+c*e,j*16+13,c*(1-2*e),1)}}
  if(kind===2){x.fillStyle=sh(night?.15:.74);for(let j=0;j<4;j++)x.fillRect(0,j*16,S,2);x.fillStyle=night?sh(.15):'#ffffff66';for(let a=0;a<n;a++)x.fillRect(a*c,0,1,S)}
  return x.getImageData(0,0,S,S)};
-let G,map,boot=null,place='',sun=11,spin=0,pic='photo',fails=0,good=false;
+let G,map,boot=null,place='',sun=11,spin=0,pic='photo',mine=false,fails=0,good=false;
 const script=(t,a)=>new Promise((r,j)=>{const e=document.createElement(t);Object.assign(e,a);e.onload=r;e.onerror=j;document.head.append(e)});
 const clock=h=>{const m=Math.round((h%1)*60),q=Math.floor(h);return`${q%12||12}:${String(m).padStart(2,'0')} ${q<12?'am':'pm'}`};
 let wasNight=null;
@@ -64,7 +64,7 @@ const light=()=>{const d=(sun-6)/12,el=Math.sin(d*Math.PI),day=cl(el*3+.25,0,1),
 /* Snow is so bright that the photo loses its shape, so Everest gets relief shading on top. */
 const picture=v=>{pic=v;const p=v==='photo';PH.forEach(k=>map.setLayoutProperty(k,'visibility',p?'visible':'none'));['land','green','ice','water','hill','road0','road1'].forEach(k=>map.setLayoutProperty(k,'visibility',p&&!(k==='hill'&&place==='everest')?'none':'visible'))};
 const info=()=>{const q=P[place];$('d3N').textContent=q?q[1]:'Free view';$('d3T').textContent=q?q[7]:'You’ve moved away from the chosen place. Pick one from the list to go back.'};
-const go=(id,jump)=>{const q=P[id]||P.nyc;place=P[id]?id:'nyc';$('d3P').value=place;info();picture(pic);light();const v={center:[q[2],q[3]],zoom:q[4]-(innerWidth<600&&q[4]>3?.5:0),pitch:q[5],bearing:q[6],elevation:UP[place]||0};turn(false);map.setCenterClampedToGround(false);map.setCenterElevation(v.elevation);jump||calm?map.jumpTo(v):map.flyTo({...v,duration:5200,curve:1.5});const at=place;map.once('idle',()=>{if(place===at&&!spin&&Math.abs(map.getCenterElevation()-v.elevation)>30)map.jumpTo(v)});try{history.replaceState(null,'','#3d-'+place)}catch{}};
+const go=(id,jump)=>{const q=P[id]||P.nyc;place=P[id]?id:'nyc';$('d3P').value=place;info();if(!mine)picture($('d3B').value=place==='lagos'?'map':'photo');else picture(pic);light();const v={center:[q[2],q[3]],zoom:q[4]-(innerWidth<600&&q[4]>3?.5:0),pitch:q[5],bearing:q[6],elevation:UP[place]||0};turn(false);map.setCenterClampedToGround(false);map.setCenterElevation(v.elevation);jump||calm?map.jumpTo(v):map.flyTo({...v,duration:5200,curve:1.5});const at=place;map.once('idle',()=>{if(place===at&&!spin&&Math.abs(map.getCenterElevation()-v.elevation)>30)map.jumpTo(v)});try{history.replaceState(null,'','#3d-'+place)}catch{}};
 let raf=0;const turn=on=>{spin=on;$('d3O').setAttribute('aria-pressed',!!on);$('d3O').textContent=on?'Stop':'Fly around';cancelAnimationFrame(raf);if(!on)return;let l=performance.now();const f=t=>{if(!spin||$('d3').hidden){if(spin)turn(false);return}const d=Math.min(50,t-l);l=t;if(map.getZoom()<4)map.setCenter([map.getCenter().lng-d*.006,map.getCenter().lat]);else map.setBearing(map.getBearing()+d*.006);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
 const bad=t=>{$('d3E').hidden=false;$('d3E').textContent=t};
 const init=async()=>{await Promise.all([script('link',{rel:'stylesheet',href:'vendor/maplibre-gl.css'}),script('script',{src:'vendor/maplibre-gl.js'})]);G=window.maplibregl;
@@ -75,7 +75,7 @@ const init=async()=>{await Promise.all([script('link',{rel:'stylesheet',href:'ve
  map.on('sourcedata',e=>{if(e.tile&&e.isSourceLoaded){good=true;$('d3E').hidden=true}});
  map.on('styleimagemissing',e=>{const m=/^w(\d)$/.exec(e.id);if(m&&!map.hasImage(e.id))map.addImage(e.id,wall(+m[1],wasNight),{pixelRatio:3})});
  await new Promise(r=>map.once('style.load',r));light();map.setTerrain({source:'dem',exaggeration:1});
- $('d3P').onchange=e=>go(e.target.value);$('d3B').onchange=e=>picture(e.target.value);$('d3H').onchange=e=>map.setTerrain({source:'dem',exaggeration:+e.target.value});
+ $('d3P').onchange=e=>go(e.target.value);$('d3B').onchange=e=>{mine=true;picture(e.target.value)};$('d3H').onchange=e=>map.setTerrain({source:'dem',exaggeration:+e.target.value});
  $('d3K').onchange=e=>['b0','b1','b2'].forEach(k=>map.setLayoutProperty(k,'visibility',e.target.checked?'visible':'none'));$('d3L').onchange=e=>['name','peak'].forEach(k=>map.setLayoutProperty(k,'visibility',e.target.checked?'visible':'none'));
  $('d3S').oninput=e=>{sun=+e.target.value;light()};$('d3O').onclick=()=>turn(!spin);
  map.on('dragstart',()=>{turn(false);if(!map.getCenterClampedToGround())map.setCenterClampedToGround(true)});map.on('dragend',()=>{const q=P[place];if(!q)return;const c=map.getCenter();if(q[4]>3&&Math.hypot(c.lng-q[2],c.lat-q[3])>(q[4]>14?.06:.5)){place='';info()}});

@@ -15,7 +15,7 @@ meander:[['Sandbar grows inside',474,214,.2,.72,40],['Bank worn away outside',45
 delta:[['River',308,48,0,1,80,-10],['New land',372,122,.45,.74,60],['New land',430,165,.75,1,40],['Muddy water',200,322,.76,1,0,34]],
 glacier:[['Glacier',315,185,0,.7,0,-40],['Glacier',310,160,.71,.9,0,-40],['Rubble ridge (moraine)',336,306,.45,1,0,34],['Lake',340,262,.62,1,110,-24]],
 coast:[['Headland',330,138,0,.32],['Stack',408,160,.46,1],['Stump',512,293,.95,1,30,-34]],
-dam:[['Village goes under',206,62,0,.1,70,-28],['Reservoir',196,48,.46,1,90,-14],['Gates',290,128,.14,1,-70,-44],['Power station',440,226,.14,1,60,46]],citygrow:[['Centre: dearest land',318,182,.42,.74,0,-90],['Centre: dearest land',300,100,.75,1,0,-40]],
+dam:[['Village goes under',262,140,0,.1,80,-64],['Reservoir',196,48,.46,1,90,-14],['Gates',290,128,.14,1,-70,-44],['Power station',440,226,.14,1,60,46]],citygrow:[['Centre: dearest land',318,182,.42,.74,0,-90],['Centre: dearest land',300,100,.75,1,0,-40]],
 dunes:[['Steep, sheltered side',182,262,0,.4,60,-60],['Steep, sheltered side',118,232,.72,1,110,-120],['Gentle side, facing the wind',400,314,.72,1,20,46]],volcano:[['Runny lava spreads far',246,268,0,.3,-110,56],['Gentle slopes',470,222,0,.3,60,-60],['Steep sides',412,172,.72,1,100,-44],['Sticky lava stops short',342,250,.72,1,110,70]]};O.labels=L;
 const VS='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}',FS=`precision highp float;varying vec2 u;uniform sampler2D a,b,ma,mb;uniform float f,t,k,dr;uniform vec2 sa,sb;uniform sampler2D eT,eM;uniform vec4 gp;uniform mat3 gB;uniform vec3 gL;uniform float bt,nt;uniform sampler2D eN;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}

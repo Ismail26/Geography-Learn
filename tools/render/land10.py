@@ -16,6 +16,7 @@ def lights(st,p=.6):
 CH=((0,-50,25),(0,24,4.5),50)
 def hot(v,**k):
     el,sk,cl_,ex=[(46,1.8,.35,.35),(9,1.5,.5,.55),(-2,0,0,1.0),(-6,0,0,2.0),(-7,0,0,2.2)][round(v*4)];s=Scene(el=el,az=-118,clouds=cl_,sunk=max(sk,.0001),**k)
+    SC.buildings.LIT[0]=(.0,.0,.62,.42,.20)[round(v*4)]
     if v>.4:
         L_=[o for o in bpy.data.objects if o.type=='LIGHT'][0];L_.data.energy=.55 if v<.6 else .16;L_.data.color=(.55,.7,1.);L_.data.angle=.05;import mathutils;L_.rotation_euler=mathutils.Vector((-.6,-.35,.75)).to_track_quat('Z','Y').to_euler()
     X,Y=s.grid(-110,110,-44,260,1500,1800);n=(fbm(X*.045,Y*.045,6)-.5)*2;h=.6+n*.9*sm(20,36,np.hypot(X-3,Y-26))+fbm(X*.8,Y*.8,4)*.12+rid(X*.014+1,Y*.014,7)*22*sm(150,220,Y);rv=np.abs(Y+17-4*np.sin(X*.05)-.05*X);h=mix(h,-1.6,np.exp(-(rv/4.2)**4));R=np.hypot(X-3,(Y-26)*.9)+n*4;city=(R<27)&(rv>6);park=(np.hypot((X+9)/6.5,(Y-14)/5.5)<1);gx=np.abs(X/5.2%1-.5)*5.2;gy=np.abs(Y/5.2%1-.5)*5.2;road=((gx<.42)|(gy<.42))&city&~park;wood=(X<-27+n*5)|(sm(.56,.6,fbm(X*.03+5,Y*.03,5))*(R>31)>.5);u=(np.floor(X/12+np.floor(Y/9)*.41)*7+np.floor(Y/9)*3)%5
@@ -34,7 +35,7 @@ def hot(v,**k):
     s.scatter(SC.houses(),A,np.full(len(A),1.2),rot=np.where(r.random(len(A))<.5,1.5708,0.),seed=2);T=np.array(T);TH=np.array(TH);c5=np.digitize(TH,(.8,1.3,1.9))
     for q in range(4):
         w=c5==q
-        if w.any():H=(2.2,4.2,6.6,9.6)[q];s.scatter([SC.bld(f'ht{q}{z}',1.9-.15*z,1.7,H*(.85+.25*z),((222,216,204),(186,200,210),(196,158,132))[(q+z)%3],fl=.42) for z in range(3)],T[w],np.ones(w.sum()),rot=np.zeros(w.sum()),seed=5+q)
+        if w.any():H=(2.2,4.2,6.6,9.6)[q];s.scatter([SC.bld(f'ht{q}{z}',1.9-.15*z,1.7,H*(.85+.25*z),((222,216,204),(186,200,210),(196,158,132))[int(q+z*3)%3],fl=.42) for z in(0,1,2,.4,1.4)],T[w],np.ones(w.sum()),rot=r.integers(0,2,w.sum())*3.1416,seed=5+q)
     den=np.where(park,.55,np.where(wood,.9,np.where(city,.012,.02)))*(rv>5.5)*(~road);dd=cKDTree(np.concatenate([T,np.array(A)])[:,:2]).query(np.stack([X.ravel(),Y.ravel()],1))[0].reshape(X.shape);s.forest(h,den*(dd>1.4)*(Y<230),110000,2.7,kinds=(0,1,0,2),seed=4)
     if v>.4:lights(1.5 if v<.6 else .75,(.62,.55,.22)[round(v*4)-2])
     s.cam(*CH);s.RK=dict(mist=(70,330),hazemax=(.42,.45,.22,.10,.10)[round(v*4)],ex=ex,hz=((196,212,226),(236,190,150),(96,92,120),(26,34,56),(40,48,72))[round(v*4)]);s.tmp=tmp;return s
@@ -53,6 +54,7 @@ def thermal(s,fn):
         b=next((n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None);n=m.name
         if n.startswith('land'):em(m,0,True)
         elif n.startswith('w'):em(m,.14)
+        elif n.startswith('B_'):em(m,.62 if '_pane_' in n or '_curtain_' in n else 1. if '_roof_' in n else .84)
         elif n[0]=='h' or n[0]=='t':em(m,.62 if b and b.inputs['Roughness'].default_value<.09 else 1. if b and abs(b.inputs['Roughness'].default_value-.8)>.01 else .82)
         else:em(m,getattr(s,'tree',.05))
     w=s.sc.world.node_tree;[w.nodes.remove(q) for q in list(w.nodes) if q.type!='OUTPUT_WORLD']
@@ -102,7 +104,7 @@ def cityz(v,**k):
     T=np.array(T);TH=np.array(TH);cl_=np.digitize(TH,(2.4,3.8,5.4))
     for c in range(4):
         w=cl_==c
-        if w.any():s.scatter([SC.bld(f'm{c}{z}',1.45,1.3,(1.9,3.1,4.6,6.4)[c]*(.9+.15*z),((224,218,206),(186,200,210),(200,164,138))[(c+z)%3],fl=.4) for z in range(3)],T[w],np.ones(w.sum()),rot=np.zeros(w.sum()),seed=c+2)
+        if w.any():s.scatter([SC.bld(f'm{c}{z}',1.45,1.3,(1.9,3.1,4.6,6.4)[c]*(.9+.15*z),((224,218,206),(186,200,210),(200,164,138))[int(c+z*3)%3],fl=.4) for z in(0,1,2,.4,1.4)],T[w],np.ones(w.sum()),rot=np.zeros(w.sum()),seed=c+2)
     if A[1]:s.scatter([shed('s1',(150,132,120),(128,126,126)),shed('s2',(172,112,86),(112,108,108),True),shed('s3',(176,176,172),(146,152,156))],A[1],np.full(len(A[1]),1.),rot=np.zeros(len(A[1])),seed=7)
     s.scatter([SC.bld('r1',1.12,.95,1.05,(188,120,92),(98,82,76)),SC.bld('r2',1.12,.95,1.2,(206,170,132),(118,70,54)),SC.bld('r3',1.12,.95,.95,(176,104,82),(92,88,90))],A[2],np.ones(len(A[2])),rot=np.zeros(len(A[2])),seed=8);s.scatter(SC.houses(),A[3],np.full(len(A[3]),.80),rot=np.where(r.random(len(A[3]))<.5,1.5708,0.),seed=9);s.scatter([SC.bld('v1',1.7,1.2,.85,(244,240,230),(120,72,56)),SC.bld('v2',1.8,1.3,.8,(236,226,204),(92,92,98))],A[4],np.ones(len(A[4])),rot=np.where(r.random(len(A[4]))<.5,1.5708,0.),seed=10);P=np.concatenate([np.array(q) for q in A.values() if q]+[T]);dd=cKDTree(P[:,:2]).query(np.stack([X.ravel(),Y.ravel()],1))[0].reshape(X.shape);wd=sm(.55,.6,fbm(X*.03+5,Y*.03,5));den=np.array([.02,.01,.04,.30,.85,0])[Z]*(dd>.95)*(~road)*(~ax)+(~inc)*(wd*.85+.02)*(~ax);s.forest(h,den*(np.where(Z==1,dd>2.2,1)),190000,1.75,kinds=(0,1,0,2),seed=4);s.cam(*CM);s.RK=dict(mist=(100,420),hazemax=.42,ex=.36)
     # picture of the zones, seen from the same camera

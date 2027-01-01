@@ -92,7 +92,7 @@ def dunes(v,**k):
     w=X*.30+2.1*fbm(X*.035,Y*.045,4)+.5*np.sin(Y*.09);p=w-np.floor(w);tr=np.where(p<.72,(p/.72)**1.25,np.clip((1-p)/.28,0,1));tr=tr*(1.5+2.6*fbm(X*.04+4,Y*.05,4));q=sm(.25,.8,v);h=mix(bar+.5*fbm(X*.05,Y*.05,4),tr,q)+fbm(X*.03,Y*.03,4)*3;from scipy.ndimage import gaussian_filter as gf;h=erode(gf(h,2.2),s.cell,30,tal=.62);h=gf(h,1.3);gy,gx=np.gradient(h,s.cell);lee=sm(.35,.55,-gx);h=h+(1-lee)*.013*np.sin((X*1.0+.55*np.sin(Y*.5)+1.4*fbm(X*.25,Y*.25,4)+gx*1.2)*17)
     n=fbm(X*.2,Y*.2,5)[...,None];col=lin((214,156,92))*(.82+.36*n);col=bl(col,lin((226,176,116)),lee*.5);s.land(h,col,rough=np.full(X.shape,.97),fine=9,bump=.25);s.cam((-9,-13,7.6),(3,20,1.),46);return s
 # ---------- buildings ----------
-def bld(name,w,d,h,wall,roof=None,fl=.32,rh=.5):
+def bld0(name,w,d,h,wall,roof=None,fl=.32,rh=.5):
     V=[];F=[];M=[]
     def q(a,m):i=len(V);V.extend(a);F.append(tuple(range(i,i+len(a))));M.append(m)
     x,y=w/2,d/2;q([(-x,-y,-1),(x,-y,-1),(x,-y,h),(-x,-y,h)],0);q([(x,-y,-1),(x,y,-1),(x,y,h),(x,-y,h)],0);q([(x,y,-1),(-x,y,-1),(-x,y,h),(x,y,h)],0);q([(-x,y,-1),(-x,-y,-1),(-x,-y,h),(-x,y,h)],0)
@@ -111,8 +111,9 @@ def bld(name,w,d,h,wall,roof=None,fl=.32,rh=.5):
     for c,ro,me_ in((wall,.8,0),(roof or (120,120,118),.75,0),((22,34,44),.08,0),((150,148,142),.9,0)):
         m=bpy.data.materials.new(name);b=nt(m).nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(*lin(c),1);b.inputs['Roughness'].default_value=ro;me.materials.append(m)
     me.polygons.foreach_set('material_index',np.array(M,'i4'));me.update();return me
+import buildings;bld=buildings.bld
 def houses():return [bld('h1',1.5,1.,.7,(232,224,208),(150,74,52)),bld('h2',1.3,1.1,.9,(214,196,170),(118,70,54)),bld('h3',1.8,1.,.65,(240,238,230),(92,92,98)),bld('h4',1.2,1.,1.,(206,214,214),(140,82,58))]
-def towers():return [bld('t1',1.2,1.1,3.2,(220,214,202)),bld('t2',1.4,1.,2.2,(196,150,124)),bld('t3',1.1,1.1,4.2,(204,210,214)),bld('t4',1.6,1.1,1.6,(230,222,206))]
+def towers():return [bld('t1',1.2,1.1,3.2,(220,214,202)),bld('t2b',1.4,1.,2.2,(182,120,92)),bld('t3',1.1,1.1,4.2,(204,210,214)),bld('t4',1.6,1.1,1.6,(230,222,206)),bld('t5x',1.15,1.05,3.7,(198,186,168)),bld('t6q',1.3,1.1,2.7,(214,206,190))]
 def dam(v,**k):
     s=Scene(el=46,az=-150,**k);X,Y=s.grid(-44,44,-26,90,1050,1200);c=2.2*np.sin(Y*.06);x=np.abs(X-c);n=fbm(X*.12,Y*.12,6)-.5;h=15*np.clip((x+n*4)/22,0,1.4)**1.7+rid(X*.05+2,Y*.05,7)*6*sm(6,22,x)+Y*.035-.4+fbm(X*.7,Y*.7,5)*.3+rid(X*.03,Y*.03,7)*18*sm(60,90,Y)*sm(2,16,x);d=x;h=mix(h,-.75+Y*.035,np.exp(-(d/1.25)**4));h=erode(h,s.cell,12);sl,_,_=s.slope(h);Yd=14;lev=mix(0,8.2,sm(.08,1,v))+.2;on=v>.05
     col=green(X,Y);col=bl(col,rock(X,Y,h,.8),sm(.8,1.3,sl+n*.5));rng2=np.random.default_rng(3)
@@ -191,11 +192,18 @@ def citygrow(v,**k):
     s.scatter(houses(),A,np.full(len(A),.72),rot=np.where(r.random(len(A))<.4,1.5708,0.),seed=2)
     if TT:
         # each height class gets its own model so floors keep a sensible size
-        TT=np.array(TT);TH=np.array(TH);cls=np.digitize(TH,(.8,1.6,2.6,3.8));W_=((226,218,204),(200,160,134),(206,212,214),(178,190,198),(232,226,214))
+        TT=np.array(TT);TH=np.array(TH);cls=np.digitize(TH,(.8,1.6,2.6,3.8));W_=((226,218,204),(190,152,128),(204,206,204),(176,176,172),(216,202,178))
         for q in range(5):
             w=cls==q
             if w.any():
-                H_=(.9,1.9,3.2,5.,7.4)[q];ms=[bld(f'c{q}{z}',1.15-.1*z,1.05,H_*(.85+.2*z),W_[(q+z*2)%5],fl=.30) for z in range(3)];s.scatter(ms,TT[w],np.full(w.sum(),.95),rot=np.zeros(w.sum()),seed=5+q)
+                H_=(.9,1.9,3.2,5.,7.4)[q];ms=[bld(f'c{q}{z}',1.15-.1*z,1.05,H_*(.85+.2*z),W_[int(q+z*3)%5],fl=.30) for z in(0,1,2,.3,1.3,1.7)];s.scatter(ms,TT[w],np.full(w.sum(),.95),rot=r.integers(0,4,w.sum())*1.5708,seed=5+q)
+    cr=np.random.default_rng(21);cp=[];ca=[]
+    for _ in range(5200):
+        a=cr.random()<.5;k=cr.integers(-13,14)*4.2;t=cr.uniform(-34,58);sd=cr.choice((-1,1))*.13;x,y=((k+sd),t) if a else (t*1.0,14+k+sd)
+        if abs(x)>58 or not -34<y<60:continue
+        ii=int((x+60)/120*1199);jj=int((y+36)/132*1299)
+        if (inc[jj,ii] or abs(k)<.1) and all((x-p[0])**2+(y-p[1])**2>.22 for p in cp[-70:]) and cr.random()<.14+.5*math.exp(-math.hypot(x,y-14)/12):cp.append((x,y,h[jj,ii]+.01));ca.append((1.5708 if sd>0 else -1.5708) if a else (3.1416 if sd>0 else 0))
+    if cp:s.scatter(buildings.cars(),np.array(cp),np.full(len(cp),.42),rot=np.array(ca),seed=8)
     den=np.where(inc,.05*(~st)*(De>E*.4),.012)+(~inc)*(fbm(X*.13+3,Y*.13+8,5)>.60)*.7+sm(62,72,Y)*.5;den=den*(~mainr);P=np.array(A+[tuple(t) for t in TT])[:,:2];dd=cKDTree(P).query(np.stack([X.ravel(),Y.ravel()],1))[0].reshape(X.shape);s.forest(h,den*(dd>.8),46000,.95,kinds=(0,1),seed=4);s.cam((-19,-27,20),(1.5,16,1.),44);return s
 def watercycle(v,**k):
     s=Scene(el=40,az=-140,clouds=1.15,**k);X,Y=s.grid(-62,62,-30,112,1200,1300);n=fbm(X*.08,Y*.08,6)-.5;sh=Y-2-5*np.sin(X*.05+.5)-n*9;m=sm(34,78,Y+X*.12);h=np.where(sh<0,np.maximum(-4,sh*.25),.05+np.clip(sh,0,9)*.06+fbm(X*.06,Y*.06,6)*3.2*sm(3,24,sh))+rid(X*.032+1.3,Y*.032+.4,8)*30*m+fbm(X*.8,Y*.8,5)*.12;h=erode(h,s.cell,14,tal=1.1);pts=[(9,-2),(8,5),(3,12),(7,20),(1,28),(5,37),(0,47),(4,58)];from scipy.interpolate import splprep,splev;P=np.stack(splev(np.linspace(0,1,200),splprep(np.array(pts,float).T,s=0,k=3)[0]),1);d,t,_=near(P,X,Y);lv=np.clip((t-.12)*1.,0,1)*3.4+.02;w=mix(2.3,.8,t);h=np.where((d<w*5)&(sh>-3),np.minimum(h,lv+.12+np.clip(d-w,0,99)*.34),h);h=mix(h,lv-.6,np.exp(-(d/w)**4)*(sh>-3));sl,_,_=s.slope(h);z=h+n*5

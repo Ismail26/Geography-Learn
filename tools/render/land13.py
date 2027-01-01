@@ -39,7 +39,7 @@ def lean(v,**k):
                     x,y=i*B+a*1.28,j*B+1.+b*1.28;w,d=r.uniform(1.9,2.35),r.uniform(1.9,2.35);H=r.uniform(2.5,8.5)*(1.25-.5*min(1,math.hypot(x-4,y)/30));tg=abs(x-(LT[0]+1.28))<.1 and abs(y-(LT[1]+1.28))<.1
                     c=((222,214,200),(188,200,210),(198,162,138),(236,232,224),(164,150,138))[r.integers(5)]
                     if tg:H,c,w,d=14.,(226,120,84),2.3,2.3
-                    hh=max(.12,H*v);s.scatter([SC.bld(f'l{n}',w,d,hh,c,fl=.62)],[(x,y,0)],np.array([1.]),rot=np.array([0.]),seed=1);n+=1
+                    hh=max(.12,H*v);s.scatter([(SC.bld0 if tg else SC.bld)(f'l{n}',w,d,hh,c,(c if 0 else None),fl=.62)],[(x,y,0)],np.array([1.]),rot=np.array([0.]),seed=1);n+=1
     T=[(x,y,0) for x,y in zip(r.uniform(-19.3,-12.7,60),r.uniform(5.7,12.3,60))]+[(i*B+4.+sg*1.25,y,0) for i in range(-5,5) for y in np.arange(-24,26,2.1) for sg in(-1,1) if abs((y-1)/B%1-.5)>.16];s.scatter([s.kinds()[0],s.kinds()[1]],T,r.uniform(.8,1.25,len(T)),seed=2);s.cam((0,0,LH),(0,.01,0),2*math.degrees(math.atan(36/LH)));s.sc.camera.rotation_euler=(0,0,0);s.RK=dict(mist=(900,1000),hazemax=0,ex=.42);return s
 if ARG:
     W_,H_2,SP,OUT=int(ARG[0]),int(ARG[1]),int(ARG[2]),ARG[3]

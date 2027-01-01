@@ -41,7 +41,7 @@ for n in sys.argv[1:]:
             k_=float(v);w_=(q[...,0]>127)[...,None]*min(1,k_*1.5);l_=(a@np.array([.3,.59,.11]))[...,None];mud=np.clip((l_*.55+a*.45)*np.array([1.0,.90,.66])*.90,0,1);a=a*(1-w_)+mud*w_
         if n in('deforest','biomes','meander'):a=a**.86
         q[...,1]=np.asarray(Image.fromarray(q[...,1]).filter(ImageFilter.MinFilter(5 if n in('clouds','front') else 17)))
-        i=Image.fromarray((a*255).astype('u1')).filter(ImageFilter.UnsharpMask(1.2,60,2));F.append(uri(i,quality=70 if n=='ndvi' else 74 if n in('basin','hydrograph','contour') else 83));M.append(uri(Image.fromarray(q).resize((400,250),Image.BILINEAR),quality=60))
+        i=Image.fromarray((a*255).astype('u1'));big=i.width>800;i=(i.resize((1080,675),Image.LANCZOS) if big else i).filter(ImageFilter.UnsharpMask(1.2,45 if big else 60,2));F.append(uri(i,quality=75 if big else 70 if n=='ndvi' else 74 if n in('basin','hydrograph','contour') else 83));M.append(uri(Image.fromarray(q).resize((400,250),Image.BILINEAR),quality=60))
         if j==DEF[n]:i.resize((480,300),Image.LANCZOS).save(D+f'art/thumbs/{n}.webp',quality=82,method=6)
     X_=dict(f=F,m=M)
     if n=='leafwater':X_['s']=[LS[v] for v in W]

@@ -26,6 +26,9 @@ Run `python3 -m http.server` in this folder and open `http://localhost:8000`.
 | `js/engine.js` | 3D landscapes, globe and world maps |
 | `js/shell.js` | Navigation, player, search, atlas |
 | `js/world.js` | Country data |
+| `js/live.js` | Live map: public basemaps, NASA daily pictures, earthquakes from USGS |
+| `js/live3d.js` | Real 3D: MapLibre with OpenFreeMap buildings and AWS terrain heights, no keys |
+| `js/talk.js` | Suggestion box and support button. Put the Web3Forms key in `KEY` and the tip page address in `SUPPORT` |
 | `js/photo.js`, `photos/` | Realistic views: ray-traced frames and the player that animates them |
 | `tools/render/` | Blender scripts that made those frames |
 | `lab.html`, `js/app.js` | Remote sensing lab |

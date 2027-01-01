@@ -32,7 +32,7 @@ def _mat(key,c,ro=.8,met=0.,kind='wall',lit=0.):
         rv=at.outputs['Fac'];scaled(M('MULTIPLY',R(rv,0,1,.62,1.25),R(oi.outputs['Random'],0,1,.82,1.15)));bp=N.new('ShaderNodeBump');bp.inputs['Distance'].default_value=.006;L.new(noise(3.2,2),bp.inputs['Height']);L.new(bp.outputs[0],b.inputs['Normal'])
     else:b.inputs['Base Color'].default_value=col
     if kind in('pane','curtain') and lit>0:
-        on=M('LESS_THAN',M('FRACT',M('ADD',M('MULTIPLY',at.outputs['Fac'],7.31),M('MULTIPLY',oi.outputs['Random'],3.7))),lit);b.inputs['Emission Color'].default_value=(1,.56,.22,1);L.new(M('MULTIPLY',on,R(at.outputs['Fac'],0,1,.05,.34)),b.inputs['Emission Strength'])
+        on=M('LESS_THAN',M('FRACT',M('ADD',M('MULTIPLY',at.outputs['Fac'],7.31),M('MULTIPLY',oi.outputs['Random'],3.7))),lit);b.inputs['Emission Color'].default_value=(1,.56,.22,1);L.new(M('MULTIPLY',on,R(at.outputs['Fac'],0,1,.16,.95)),b.inputs['Emission Strength'])
     return m
 GL=((118,150,172),(96,138,146),(150,164,176),(128,120,104),(86,118,152))
 def bld(name,w,d,h,wall,roof=None,fl=.32,rh=.5):

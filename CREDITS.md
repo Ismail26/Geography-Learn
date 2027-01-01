@@ -20,6 +20,11 @@ The code is under the [MIT licence](LICENSE). The text and pictures are under [C
 | Live map: air photos | USGS The National Map and USDA NAIP (public domain); IGN France BD ORTHO (Licence Ouverte / Etalab 2.0); Geospatial Information Authority of Japan, seamless photo (GSI terms, credit required) | Credit shown on the map |
 | Live map: daily satellite, shaded relief, night lights | [NASA EOSDIS GIBS](https://earthdata.nasa.gov/gibs); ASTER GDEM is a product of NASA and METI | Credit requested |
 | Live map: US topographic | USGS The National Map | Public domain |
+| Real 3D view: map library, `vendor/maplibre-gl.js` and `vendor/maplibre-gl.css` | [MapLibre GL JS](https://maplibre.org) | BSD 3-Clause, in `vendor/maplibre-LICENSE.txt` |
+| Real 3D view: buildings, roads, names | [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org/), data from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors | ODbL, credit shown on the map |
+| Real 3D view: ground heights | [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), from SRTM, USGS 3DEP and [other national sources](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) | Credit shown on the map |
+| Live map: sea temperature, rain | NASA EOSDIS GIBS; GHRSST MUR and GPM IMERG | Credit requested |
+| Live map: earthquakes | [USGS Earthquake Hazards Program](https://earthquake.usgs.gov/) | Public domain |
 | Landsat scenes | USGS/NASA | Public domain |
 | Sentinel-2 scenes | Contains modified Copernicus Sentinel data | Credit required |
 | Realistic views | Rendered for this project with [Blender](https://www.blender.org/) Cycles; computer-made, not photographs | CC BY 4.0, apart from the third-party models and images listed here |

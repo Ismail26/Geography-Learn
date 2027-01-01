@@ -15,6 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Give every script a new address on each publish, so browsers never mix old and new files.
+      - run: |
+          V=${GITHUB_SHA::8}
+          sed -i -E "s#(src=\"(js|vendor)/[a-z0-9.-]+\.js)\"#\1?v=$V\"#g" index.html lab.html
+          sed -i -E "s#photos/\\$\{[a-z]+\}\.js#&?v=$V#g" js/photo.js
+          sed -i "s#src='lab.html'#src='lab.html?v=$V'#" js/shell.js
+          grep -c "?v=$V" index.html lab.html js/photo.js js/shell.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

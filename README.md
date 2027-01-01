@@ -54,3 +54,7 @@ Use `g3: 1` for a 3D landscape and `gl: 1` for the globe. The existing entries s
 - **Code:** [MIT](LICENSE).
 - **Text and pictures:** [CC BY 4.0](LICENSE-CONTENT.md). Reuse them freely, with credit to Ismail Olajide.
 - **Other people's data, images and models** keep their own terms, listed in [CREDITS.md](CREDITS.md).
+
+## Phone app
+
+The site can be added to a phone's home screen. `manifest.webmanifest` names the app and its icons, `sw.js` keeps it working without internet, and `js/install.js` runs the "Put it on your phone" section. On each publish, `tools/publish.py` lists the files that can be saved. Live map pictures are never saved, because they belong to the services that provide them.

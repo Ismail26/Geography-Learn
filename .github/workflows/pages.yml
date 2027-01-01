@@ -15,13 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Give every script a new address on each publish, so browsers never mix old and new files.
-      - run: |
-          V=${GITHUB_SHA::8}
-          sed -i -E "s#(src=\"(js|vendor)/[a-z0-9.-]+\.js)\"#\1?v=$V\"#g" index.html lab.html
-          sed -i -E "s#photos/\\$\{[a-z]+\}\.js#&?v=$V#g" js/photo.js
-          sed -i "s#src='lab.html'#src='lab.html?v=$V'#" js/shell.js
-          grep -c "?v=$V" index.html lab.html js/photo.js js/shell.js
+      # New addresses for scripts on each publish, and the file list for the phone app.
+      # The photos only get a new address when one of them changes, so saved topics stay saved.
+      - run: python3 tools/publish.py ${GITHUB_SHA::8} $(git rev-parse HEAD:photos | cut -c1-8)
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

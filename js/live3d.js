@@ -13,21 +13,23 @@ tokyo:['Cities','Tokyo, Japan',139.7000,35.6905,15.1,66,35,'Shinjuku’s towers 
 tuscaloosa:['Cities','Tuscaloosa, United States',-87.5458,33.2108,15.2,60,15,'The University of Alabama campus, beside the Black Warrior River.'],
 everest:['Mountains and valleys','Mount Everest, Nepal and China',86.9250,27.9650,11.9,74,10,'The highest point on Earth, pushed up as India drives into Asia. The long white ribbons are glaciers.'],
 fuji:['Mountains and valleys','Mount Fuji, Japan',138.7310,35.3350,11.9,72,0,'An almost perfect cone, built by layer after layer of lava and ash.'],
-matterhorn:['Mountains and valleys','Matterhorn, Switzerland and Italy',7.6650,45.9900,12.9,74,195,'Glaciers cut into this mountain from several sides and left a sharp pyramid, called a horn.'],
+matterhorn:['Mountains and valleys','Matterhorn, Switzerland and Italy',7.6650,45.9900,12.6,72,195,'Glaciers cut into this mountain from several sides and left a sharp pyramid, called a horn.'],
 kilimanjaro:['Mountains and valleys','Kilimanjaro, Tanzania',37.3550,-3.1150,11.2,72,0,'Three volcanoes joined into one mountain. It goes from farmland to ice in a single slope.'],
 canyon:['Mountains and valleys','Grand Canyon, United States',-112.1000,36.0850,12.7,72,-20,'The Colorado River cut down while the plateau rose. Each step in the walls is a different layer of rock.'],
 yosemite:['Mountains and valleys','Yosemite Valley, United States',-119.5950,37.7300,13,74,75,'A flat floor and sheer sides: the U shape that a glacier leaves behind.'],
 hoover:['Water','Hoover Dam, United States',-114.7390,36.0110,14.4,68,20,'A concrete wall holds back Lake Mead. Look at the pale band around the shore, which shows how far the water has dropped.'],
 rio:['Water','Rio de Janeiro, Brazil',-43.1700,-22.9560,13.1,70,-30,'A drowned coast: the sea filled the valleys and left the hard granite hills standing.'],
 world:['The whole Earth','Planet Earth',15,12,1.7,0,0,'Drag to spin it. Zoom in anywhere and the globe turns into real ground.']};
+/* Rough ground height at each centre, in metres, so the camera starts above the ground and not inside it. */
+const UP={everest:5600,fuji:2300,matterhorn:3000,kilimanjaro:4200,canyon:1500,yosemite:1250,hoover:320,rio:60,chicago:180,tuscaloosa:60,paris:35};
 const US='https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',FR='https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg',JP='https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg',DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const ras=(u,max,min,b,a)=>({type:'raster',tiles:[u],tileSize:256,minzoom:min,maxzoom:max,...(b?{bounds:b}:{}),attribution:a});
 const dem=()=>({type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:256,maxzoom:14,attribution:'Heights: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a> (Mapzen, SRTM, USGS 3DEP and others)'});
-const PH=['sat','us1','us2','us3','fr','jp'],H=['to-number',['get','render_height'],6],shown=['!=',['get','hide_3d'],true];
+const PH=['sat','us1','us2','us3','fr','fr2','fr3','jp'],H=['to-number',['get','render_height'],6],shown=['!=',['get','hide_3d'],true];
 const style=()=>({version:8,projection:{type:'globe'},glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
  sources:{sat:ras('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',14,0,0,'<a href="https://s2maps.eu">Sentinel-2 cloudless</a> by <a href="https://eox.at">EOX</a>, contains modified Copernicus Sentinel data 2016'),
   us1:ras(US,16,10,[-125,24.4,-66.9,49.4],'<a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS The National Map</a>, USDA'),us2:ras(US,16,10,[-170,51,-129.9,71.5],'USGS'),us3:ras(US,16,10,[-160.4,18.8,-154.7,22.4],'USGS'),
-  fr:ras(FR,19,11,[-5.2,42.3,8.2,51.1],'<a href="https://geoservices.ign.fr">IGN France</a>'),jp:ras(JP,18,11,[122.9,24,145.6,46],'<a href="https://maps.gsi.go.jp/development/ichiran.html">GSI Japan</a>'),
+  fr:ras(FR,19,11,[1.4,48.1,3.6,49.3],'<a href="https://geoservices.ign.fr">IGN France</a>'),fr2:ras(FR,19,11,[-1,45.5,5.8,48],'IGN France'),fr3:ras(FR,19,11,[.2,43.6,4.8,45.5],'IGN France'),jp:ras(JP,18,11,[122.9,24,145.6,46],'<a href="https://maps.gsi.go.jp/development/ichiran.html">GSI Japan</a>'),
   dem:dem(),dem2:dem(),osm:{type:'vector',url:'https://tiles.openfreemap.org/planet'}},
  layers:[{id:'bg',type:'background',paint:{'background-color':'#123f52'}},...PH.map(k=>({id:k,type:'raster',source:k,paint:{'raster-fade-duration':calm?0:300}})),
   {id:'land',type:'background',layout:{visibility:'none'},paint:{'background-color':'#eeeae0'}},
@@ -43,7 +45,7 @@ const style=()=>({version:8,projection:{type:'globe'},glyphs:'https://tiles.open
   {id:'name',type:'symbol',source:'osm','source-layer':'place',filter:['in',['get','class'],['literal',['city','town','suburb','country']]],layout:{'text-field':['coalesce',['get','name:en'],['get','name']],'text-font':['Noto Sans Regular'],'text-size':['match',['get','class'],['city','country'],17,13],'text-max-width':8},paint:{'text-color':'#fff','text-halo-color':'#0b2833','text-halo-width':1.6}},
   {id:'peak',type:'symbol',source:'osm','source-layer':'mountain_peak',minzoom:10,filter:['<=',['to-number',['get','rank'],9],3],layout:{'text-field':['concat',['coalesce',['get','name:en'],['get','name'],''],'\n',['to-string',['get','ele']],' m'],'text-font':['Noto Sans Regular'],'text-size':14,'text-offset':[0,-1],'text-anchor':'bottom'},paint:{'text-color':'#fff','text-halo-color':'#0b2833','text-halo-width':1.6}}]});
 /* Small pictures of windows, repeated over the walls: brick or plaster, concrete, glass. The night set has some lights on. */
-const WL=[['#cdb79c',0],['#c9c6be',1],['#6f93a6',2],['#a9745c',0],['#dcd2bd',1],['#5d7f95',2],['#7f9c98',2],['#8d8678',2],['#b9b3a6',1]];
+const WL=[['#cdb79c',0],['#c9c6be',1],['#6f93a6',2],['#a9745c',0],['#dcd2bd',1],['#5d7f95',2],['#7e929a',2],['#8d8678',2],['#b9b3a6',1]];
 const wall=(i,night)=>{const S=64,[bg,kind]=WL[i],k=Object.assign(document.createElement('canvas'),{width:S,height:S}),x=k.getContext('2d');let s=i*97+7;const r=()=>(s=(s*16807)%2147483647)/2147483647,rgb=[1,3,5].map(q=>parseInt(bg.substr(q,2),16)),sh=f=>`rgb(${rgb.map(q=>Math.min(255,Math.round(q*f))).join()})`;
  x.fillStyle=night?sh(kind===2?.24:.3):sh(1);x.fillRect(0,0,S,S);const n=[4,5,6][kind],c=S/n;
  for(let a=0;a<n;a++)for(let j=0;j<4;j++){const on=night&&r()<.34,e=kind===2?.06:.24;x.fillStyle=on?(r()<.7?'#ffcf7a':'#ffe9bd'):night?'#151d26':kind===2?sh(1.08+.2*r()):['#3c4f5c','#4b606d','#2f4250'][r()*3|0];x.fillRect(a*c+c*e,j*16+(kind===2?2:4),c*(1-2*e),kind===2?13:9);if(!night&&kind<2){x.fillStyle='#ffffff55';x.fillRect(a*c+c*e,j*16+13,c*(1-2*e),1)}}
@@ -61,7 +63,7 @@ const light=()=>{const d=(sun-6)/12,el=Math.sin(d*Math.PI),day=cl(el*3+.25,0,1),
  $('d3U').textContent='Time of day: '+clock(sun)};
 const picture=v=>{pic=v;const p=v==='photo';PH.forEach(k=>map.setLayoutProperty(k,'visibility',p?'visible':'none'));['land','green','ice','water','hill','road0','road1'].forEach(k=>map.setLayoutProperty(k,'visibility',p?'none':'visible'))};
 const info=()=>{const q=P[place];$('d3N').textContent=q?q[1]:'Free view';$('d3T').textContent=q?q[7]:'You’ve moved away from the chosen place. Pick one from the list to go back.'};
-const go=(id,jump)=>{const q=P[id]||P.nyc;place=P[id]?id:'nyc';$('d3P').value=place;info();const v={center:[q[2],q[3]],zoom:q[4]-(innerWidth<600&&q[4]>3?.5:0),pitch:q[5],bearing:q[6]};turn(false);jump||calm?map.jumpTo(v):map.flyTo({...v,duration:5200,curve:1.5});try{history.replaceState(null,'','#3d-'+place)}catch{}};
+const go=(id,jump)=>{const q=P[id]||P.nyc;place=P[id]?id:'nyc';$('d3P').value=place;info();const v={center:[q[2],q[3]],zoom:q[4]-(innerWidth<600&&q[4]>3?.5:0),pitch:q[5],bearing:q[6],elevation:UP[place]||0};turn(false);map.setCenterClampedToGround(false);jump||calm?map.jumpTo(v):map.flyTo({...v,duration:5200,curve:1.5});try{history.replaceState(null,'','#3d-'+place)}catch{}};
 let raf=0;const turn=on=>{spin=on;$('d3O').setAttribute('aria-pressed',!!on);$('d3O').textContent=on?'Stop':'Fly around';cancelAnimationFrame(raf);if(!on)return;let l=performance.now();const f=t=>{if(!spin||$('d3').hidden){if(spin)turn(false);return}const d=Math.min(50,t-l);l=t;if(map.getZoom()<4)map.setCenter([map.getCenter().lng-d*.006,map.getCenter().lat]);else map.setBearing(map.getBearing()+d*.006);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
 const bad=t=>{$('d3E').hidden=false;$('d3E').textContent=t};
 const init=async()=>{await Promise.all([script('link',{rel:'stylesheet',href:'vendor/maplibre-gl.css'}),script('script',{src:'vendor/maplibre-gl.js'})]);G=window.maplibregl;
@@ -75,6 +77,6 @@ const init=async()=>{await Promise.all([script('link',{rel:'stylesheet',href:'ve
  $('d3P').onchange=e=>go(e.target.value);$('d3B').onchange=e=>picture(e.target.value);$('d3H').onchange=e=>map.setTerrain({source:'dem',exaggeration:+e.target.value});
  $('d3K').onchange=e=>['b0','b1','b2'].forEach(k=>map.setLayoutProperty(k,'visibility',e.target.checked?'visible':'none'));$('d3L').onchange=e=>['name','peak'].forEach(k=>map.setLayoutProperty(k,'visibility',e.target.checked?'visible':'none'));
  $('d3S').oninput=e=>{sun=+e.target.value;light()};$('d3O').onclick=()=>turn(!spin);
- map.on('dragstart',()=>turn(false));map.on('dragend',()=>{const q=P[place];if(!q)return;const c=map.getCenter();if(q[4]>3&&Math.hypot(c.lng-q[2],c.lat-q[3])>(q[4]>14?.06:.5)){place='';info()}});
+ map.on('dragstart',()=>{turn(false);if(!map.getCenterClampedToGround())map.setCenterClampedToGround(true)});map.on('dragend',()=>{const q=P[place];if(!q)return;const c=map.getCenter();if(q[4]>3&&Math.hypot(c.lng-q[2],c.lat-q[3])>(q[4]>14?.06:.5)){place='';info()}});
  new ResizeObserver(()=>map.resize()).observe($('d3M'))};
 return{open:async h=>{try{boot=boot||init();await boot}catch(e){boot=null;$('d3M').hidden=true;bad(navigator.onLine?'This device or browser can’t show 3D maps. The live map works everywhere.':'You’re offline. This view needs internet.');return}map.resize();const id=(h||'').replace(/^3d-?/,'');if(!place||id&&id!==place)go(P[id]?id:'nyc',!id&&!place)},places:P,get map(){return map}}})();

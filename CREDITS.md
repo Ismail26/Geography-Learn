@@ -17,6 +17,7 @@ The code is under the [MIT licence](LICENSE). The text and pictures are under [C
 | Live map: streets and places | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors | ODbL; tiles loaded from openstreetmap.org |
 | Live map: topographic | © OpenStreetMap contributors, SRTM, [OpenTopoMap](https://opentopomap.org) | CC BY-SA |
 | Live map: satellite, sharp | [Sentinel-2 cloudless](https://s2maps.eu) by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016 | CC BY 4.0 |
+| Live map: air photos | USGS The National Map and USDA NAIP (public domain); IGN France BD ORTHO (Licence Ouverte / Etalab 2.0); Geospatial Information Authority of Japan, seamless photo (GSI terms, credit required) | Credit shown on the map |
 | Live map: daily satellite, shaded relief, night lights | [NASA EOSDIS GIBS](https://earthdata.nasa.gov/gibs); ASTER GDEM is a product of NASA and METI | Credit requested |
 | Live map: US topographic | USGS The National Map | Public domain |
 | Landsat scenes | USGS/NASA | Public domain |

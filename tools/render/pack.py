@@ -70,7 +70,7 @@ for n in sys.argv[1:]:
     if n=='flood':X_['d']=json.load(open('fin/flood_0.json'))
     if n=='relief2':
         import math
-        C,K,FV=np.array((0,-76,46.)),np.array((0,2,-6.)),44;f_=K-C;f_/=np.linalg.norm(f_);rt=np.array([f_[1],-f_[0],0]);rt/=np.linalg.norm(rt);u_=np.cross(rt,f_)
+        C,K,FV=np.array((0,-66,70.)),np.array((0,4,-3.)),46;f_=K-C;f_/=np.linalg.norm(f_);rt=np.array([f_[1],-f_[0],0]);rt/=np.linalg.norm(rt);u_=np.cross(rt,f_)
         def pj(p):q=np.array(p,float)-C;k=320/math.tan(math.radians(FV/2))/(q@f_);return [round(float(320+(q@rt)*k),1),round(float(200-(q@u_)*k),1)]
         X_['d']=[]
         for v in W:

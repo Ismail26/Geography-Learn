@@ -4,7 +4,7 @@
 const SUPPORT='';
 /* Access key from web3forms.com, which forwards messages to the email address it was made for. The key is public by design and shows nobody the address.
    While it is empty, the page points people to GitHub instead of showing a form that can't deliver. */
-const KEY='';
+const KEY='630713c8-e51e-48a0-8d42-4b596c39e092';
 const $=i=>document.getElementById(i),f=$('tk');
 if(SUPPORT){$('cof').hidden=false;$('cofA').href=SUPPORT}
 if(!f)return;
